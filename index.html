@@ -24,7 +24,7 @@
 <meta name="twitter:description" content="Rate the banana you actually ate, check ripeness with your camera, and see what the shelf near you really tastes like.">
 <meta name="twitter:image" content="https://nanafeed.io/linkedin_cover.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;500;600;700&display=swap">
 <script>document.documentElement.className+=" js"</script>
 <script src="logo.js" defer></script>
 <style>
@@ -266,6 +266,40 @@
     html.js :is(.sec-head,.data>div,.cta-copy,.qr-card){opacity:1;transform:none;transition:none}
     html.js .hero h1 em::after{transform:scaleX(1);transition:none}
   }
+
+  /* ===== «Тихий преміум» (1.1): the same dark surfaces as the app — #0D1526 ground,
+     #131D32 panels, #1A2438 hairlines; yellow only where it means something (CTA, active dot,
+     the underline in the headline); light Nunito weights instead of 800/900. */
+  :root{
+    --navy:#EEF0F5; --ink:#EEF0F5; --ink-2:#9AA3B6; --mute:#7D879C;
+    --yellow-pale:rgba(245,200,0,.14);
+    --bg:#0D1526; --panel:#131D32; --paper:#131D32; --line:#1A2438;
+    color-scheme:dark;
+  }
+  body{font-weight:400}
+  h1,h2,h3{font-weight:500;letter-spacing:-.02em}
+  .hero h1{font-weight:400;letter-spacing:-.03em}
+  .lede,.sec-head p,.data p,.sl-tx p,.fine,footer,.story-big{font-weight:400}
+  .eyebrow{font-weight:600;color:var(--yellow)}
+  .nav{border-bottom:1px solid var(--line)}
+  .mark{font-weight:500}
+  .lang button{border:1px solid var(--line);background:transparent;font-weight:500}
+  .lang button[aria-pressed="true"]{background:var(--panel);border-color:#2E3A54}
+  .hero h1 em::after{height:.08em;bottom:.04em;border-radius:2px}
+  .phone{background:#05080F;box-shadow:0 30px 70px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.06)}
+  .sl-tx h3{font-weight:400}
+  .story-count{font-weight:500}
+  .story-big .story-stat,.n b{font-weight:300;color:var(--ink)}
+  .n{border:1px solid var(--line)}
+  .n span{font-weight:400}
+  .dot{background:#24304C;height:6px;width:22px}
+  .sl-no{font-weight:300;opacity:.06}
+  .mail{color:#0D1526;border:0;font-weight:600}
+  .qr-card{background:#FFFFFF;box-shadow:0 18px 40px rgba(0,0,0,.4)}
+  .qr-cap{color:#5B6488;font-weight:500}
+  .mq-set{font-weight:500;color:#5F6A82}
+  footer a{border-bottom:1px solid #2E3A54;color:var(--ink-2)}
+  .deck-shadow{background:rgba(0,0,0,.6)}
 </style>
 
 </head>
