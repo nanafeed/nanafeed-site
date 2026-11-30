@@ -21,14 +21,16 @@
 <meta name="twitter:title" content="nanafeed — get the app">
 <meta name="twitter:description" content="Opening the nanafeed app store listing for your phone.">
 <meta name="twitter:image" content="https://nanafeed.io/og-1-1.png">
+<script src="track.js"></script>
 <script>
 /* Runs before the body paints, so a phone never sees the fallback flash by.
    iPadOS reports itself as Macintosh, hence the touch-point check. */
 (function(){
   var ua = navigator.userAgent;
   var ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
-  if (ios) return location.replace('https://apps.apple.com/app/id6766258928');
-  if (/Android/.test(ua)) return location.replace('https://play.google.com/store/apps/details?id=com.bananiv.nanafeed');
+  var t = window.nfTrack || function(){};
+  if (ios) { t('click_ios'); return location.replace('https://apps.apple.com/app/id6766258928'); }
+  if (/Android/.test(ua)) { t('click_android'); return location.replace('https://play.google.com/store/apps/details?id=com.bananiv.nanafeed&referrer=utm_source%3Dnanafeed.io%26utm_medium%3Dget'); }
   /* anything else just stays here with both badges */
 })();
 </script>
