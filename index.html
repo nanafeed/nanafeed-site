@@ -116,7 +116,7 @@
   .sl-tx p{color:var(--ink-2);font-size:15.5px;font-weight:600}
   .story-big{font-size:15px;color:var(--ink-2);font-weight:700}
   .story-big .story-stat{font-size:30px;font-weight:900;color:var(--navy);font-variant-numeric:tabular-nums;display:block;line-height:1.1}
-  .sl-ph{display:flex;justify-content:center}
+  .sl-ph{display:flex;justify-content:center;align-items:flex-start}   /* the frame hugs its screenshot, never stretches to the tallest slide */
   .sl-ph .phone{width:min(230px,56vw)}
 
   /* words ride up from behind a mask: the inner span moves, the outer clips */
@@ -152,7 +152,7 @@
 
   /* mobile / no-JS: plain stacked list */
   .slides{display:grid;gap:26px}
-  .sl{display:grid;gap:16px}
+  .sl{display:grid;gap:16px;align-content:start}
 
   /* mobile with JS: swipe carousel */
   @media (max-width:899px){
