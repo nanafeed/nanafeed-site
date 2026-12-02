@@ -23,8 +23,13 @@
   }
   window.nfTrack = send;
 
-  /* Google Play keeps the referrer, so installs from the site show up in Play Console. */
-  var playRef = 'referrer=' + encodeURIComponent('utm_source=nanafeed.io&utm_medium=' + source);
+  /* Google Play keeps the referrer, so an install shows up in Play Console under the
+     visitor's real source and campaign (the ad's utm tags, or where they came from). */
+  var refParts = ['utm_source=' + source, 'utm_medium=' + (q.get('utm_medium') || 'nanafeed.io')];
+  if (q.get('utm_campaign')) refParts.push('utm_campaign=' + q.get('utm_campaign'));
+  if (q.get('utm_content')) refParts.push('utm_content=' + q.get('utm_content'));
+  var playRef = 'referrer=' + encodeURIComponent(refParts.join('&'));
+  window.nfPlayRef = playRef;
   function wire() {
     document.querySelectorAll('a[href*="play.google.com/store/apps/details"]').forEach(function (a) {
       if (a.href.indexOf('referrer=') < 0) a.href += '&' + playRef;

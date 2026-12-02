@@ -30,7 +30,7 @@
   var ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
   var t = window.nfTrack || function(){};
   if (ios) { t('click_ios'); return location.replace('https://apps.apple.com/app/id6766258928'); }
-  if (/Android/.test(ua)) { t('click_android'); return location.replace('https://play.google.com/store/apps/details?id=com.bananiv.nanafeed&referrer=utm_source%3Dnanafeed.io%26utm_medium%3Dget'); }
+  if (/Android/.test(ua)) { t('click_android'); return location.replace('https://play.google.com/store/apps/details?id=com.bananiv.nanafeed&' + (window.nfPlayRef || 'referrer=utm_source%3Dnanafeed.io%26utm_medium%3Dget')); }
   /* anything else just stays here with both badges */
 })();
 </script>
