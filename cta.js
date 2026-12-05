@@ -13,7 +13,10 @@
 
   var T = {
     en: { name: 'nanafeed', sub: 'Free · 30 seconds', btn: 'Get the app' },
-    uk: { name: 'nanafeed', sub: 'Безкоштовно · 30 секунд', btn: 'Завантажити' }
+    uk: { name: 'nanafeed', sub: 'Безкоштовно · 30 секунд', btn: 'Завантажити' },
+    de: { name: 'nanafeed', sub: 'Kostenlos · 30 Sekunden', btn: 'Laden' },
+    es: { name: 'nanafeed', sub: 'Gratis · 30 segundos', btn: 'Descargar' },
+    pl: { name: 'nanafeed', sub: 'Za darmo · 30 sekund', btn: 'Pobierz' }
   };
   function lang() { return T[html.lang] ? html.lang : 'en'; }
 

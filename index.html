@@ -19,6 +19,9 @@
 <meta property="og:url" content="https://nanafeed.io/">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="uk_UA">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="pl_PL">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="nanafeed — the social app about bananas">
 <meta name="twitter:description" content="Rate the banana you actually ate, check ripeness with your camera, and see what the shelf near you really tastes like.">
@@ -291,6 +294,7 @@
   .mark{font-weight:500}
   .lang button{border:1px solid var(--line);background:transparent;font-weight:500}
   .lang button[aria-pressed="true"]{background:var(--panel);border-color:#2E3A54}
+  @media (max-width:520px){.lang{gap:4px}.lang button{padding:5px 8px;font-size:12px}}
   .hero h1 em::after{height:.08em;bottom:.04em;border-radius:2px}
   .phone{background:#05080F;box-shadow:0 30px 70px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.06)}
   .sl-tx h3{font-weight:400}
@@ -494,15 +498,18 @@
     <div class="lang" role="group" aria-label="Language">
       <button type="button" id="lang-en" data-lang="en" aria-pressed="true">EN</button>
       <button type="button" id="lang-uk" data-lang="uk" aria-pressed="false">UA</button>
+      <button type="button" id="lang-de" data-lang="de" aria-pressed="false">DE</button>
+      <button type="button" id="lang-es" data-lang="es" aria-pressed="false">ES</button>
+      <button type="button" id="lang-pl" data-lang="pl" aria-pressed="false">PL</button>
     </div>
   </header>
 
   <section class="hero" style="border-top:0">
     <div>
-      <p class="eyebrow" data-en="The social app about bananas" data-uk="Соцмережа про банани">The social app about bananas</p>
-      <h1 style="margin-top:12px" data-en="Rate the banana you <em>actually</em> ate." data-uk="Оціни банан, який ти <em>справді</em> з’їв.">Rate the banana you <em>actually</em> ate.</h1>
+      <p class="eyebrow" data-en="The social app about bananas" data-uk="Соцмережа про банани" data-de="Die soziale App über Bananen" data-es="La red social de los plátanos" data-pl="Społecznościowa aplikacja o bananach">The social app about bananas</p>
+      <h1 style="margin-top:12px" data-en="Rate the banana you <em>actually</em> ate." data-uk="Оціни банан, який ти <em>справді</em> з’їв." data-de="Bewerte die Banane, die du <em>wirklich</em> gegessen hast." data-es="Puntúa el plátano que <em>de verdad</em> te comiste." data-pl="Oceń banana, którego <em>naprawdę</em> zjadłeś.">Rate the banana you <em>actually</em> ate.</h1>
       <p class="lede" data-en="One photo, one taste score, one honest word about the shop. nanafeed checks that it’s a real banana, reads how ripe it is, and puts your review on the map next to everyone else’s. No influencers, no ads, no fake fruit."
-         data-uk="Одне фото, одна оцінка смаку, одне чесне слово про магазин. nanafeed перевіряє, що це справжній банан, читає його стиглість і ставить твій відгук на мапу поруч з усіма. Без інфлюенсерів, реклами і несправжніх фруктів.">One photo, one taste score, one honest word about the shop. nanafeed checks that it’s a real banana, reads how ripe it is, and puts your review on the map next to everyone else’s. No influencers, no ads, no fake fruit.</p>
+         data-uk="Одне фото, одна оцінка смаку, одне чесне слово про магазин. nanafeed перевіряє, що це справжній банан, читає його стиглість і ставить твій відгук на мапу поруч з усіма. Без інфлюенсерів, реклами і несправжніх фруктів." data-de="Ein Foto, eine Geschmacksnote, ein ehrliches Wort über den Laden. nanafeed prüft, ob es eine echte Banane ist, liest ihren Reifegrad und setzt deine Bewertung auf die Karte neben alle anderen. Keine Influencer, keine Werbung, kein Fake-Obst." data-es="Una foto, una nota de sabor, una palabra honesta sobre la tienda. nanafeed comprueba que es un plátano de verdad, lee lo maduro que está y pone tu reseña en el mapa junto a las de todos. Sin influencers, sin anuncios, sin fruta falsa." data-pl="Jedno zdjęcie, jedna ocena smaku, jedno szczere słowo o sklepie. nanafeed sprawdza, czy to prawdziwy banan, odczytuje jego dojrzałość i umieszcza twoją recenzję na mapie obok wszystkich innych. Bez influencerów, bez reklam, bez sztucznych owoców.">One photo, one taste score, one honest word about the shop. nanafeed checks that it’s a real banana, reads how ripe it is, and puts your review on the map next to everyone else’s. No influencers, no ads, no fake fruit.</p>
       <div class="cta">
         <a class="appstore" id="btn-ios" href="https://apps.apple.com/app/id6766258928" target="_blank" rel="noopener">
           <img src="img/app-store-badge.svg" alt="Download on the App Store" width="162" height="54">
@@ -512,7 +519,7 @@
         </a>
       </div>
       <p class="fine" data-en="Free on the App Store and Google Play. Made in Frankfurt by people who trade bananas for a living."
-         data-uk="Безкоштовно в App Store і Google Play. Зроблено у Франкфурті людьми, для яких банани — робота.">Free on the App Store and Google Play. Made in Frankfurt by people who trade bananas for a living.</p>
+         data-uk="Безкоштовно в App Store і Google Play. Зроблено у Франкфурті людьми, для яких банани — робота." data-de="Kostenlos im App Store und bei Google Play. Gemacht in Frankfurt von Leuten, die beruflich mit Bananen handeln." data-es="Gratis en App Store y Google Play. Hecho en Fráncfort por gente que vive de comerciar con plátanos." data-pl="Za darmo w App Store i Google Play. Zrobione we Frankfurcie przez ludzi, którzy zawodowo handlują bananami.">Free on the App Store and Google Play. Made in Frankfurt by people who trade bananas for a living.</p>
     </div>
     <div class="phone"><img src="img/post.jpg" alt="nanafeed post: Del Monte bananas rated at ATB — taste, ripeness, price and whether they would buy again" width="640" height="1308"></div>
   </section>
@@ -527,7 +534,7 @@
 
   <section class="story" id="how">
     <div class="story-pin">
-      <p class="eyebrow story-eyebrow" data-en="How it works" data-uk="Як це працює">How it works</p>
+      <p class="eyebrow story-eyebrow" data-en="How it works" data-uk="Як це працює" data-de="So funktioniert’s" data-es="Cómo funciona" data-pl="Jak to działa">How it works</p>
       <div class="story-meta">
           <span class="story-count"><b class="story-k">01</b> / 04</span>
           <span class="dots">
@@ -544,9 +551,9 @@
           <div class="sl-ph"><div class="phone sm"><img src="img/ripeness.jpg" alt="Ripeness meter with AI photo estimate: 1 of 5, green, wait 3–4 days" width="640" height="1308"></div></div>
           <div class="sl-tx">
             <span class="sl-no" aria-hidden="true">01</span>
-            <span class="badge"><span data-en="Camera" data-uk="Камера">Camera</span></span>
-            <h3 data-en="Ripeness meter" data-uk="Стигломір">Ripeness meter</h3>
-            <p data-en="Point the camera at a banana and get its ripeness on a 1–5 scale with a plain tip: eat today, wait two days, bake bread. Calibrated to the scale real traders use, not to stock photos." data-uk="Наведи камеру на банан і отримай стиглість за шкалою 1–5 з простою порадою: їж сьогодні, почекай два дні, печи хліб. Відкалібровано за шкалою справжніх трейдерів, а не за стоковими фото.">Point the camera at a banana and get its ripeness on a 1–5 scale with a plain tip: eat today, wait two days, bake bread. Calibrated to the scale real traders use, not to stock photos.</p>
+            <span class="badge"><span data-en="Camera" data-uk="Камера" data-de="Kamera" data-es="Cámara" data-pl="Aparat">Camera</span></span>
+            <h3 data-en="Ripeness meter" data-uk="Стигломір" data-de="Reifemesser" data-es="Medidor de madurez" data-pl="Miernik dojrzałości">Ripeness meter</h3>
+            <p data-en="Point the camera at a banana and get its ripeness on a 1–5 scale with a plain tip: eat today, wait two days, bake bread. Calibrated to the scale real traders use, not to stock photos." data-uk="Наведи камеру на банан і отримай стиглість за шкалою 1–5 з простою порадою: їж сьогодні, почекай два дні, печи хліб. Відкалібровано за шкалою справжніх трейдерів, а не за стоковими фото." data-de="Halte die Kamera auf eine Banane und erhalte ihren Reifegrad von 1–5 mit einem klaren Tipp: heute essen, zwei Tage warten, Bananenbrot backen. Kalibriert auf die Skala echter Händler, nicht auf Stockfotos." data-es="Apunta la cámara a un plátano y obtén su madurez del 1 al 5 con un consejo claro: cómelo hoy, espera dos días, haz bizcocho. Calibrado con la escala que usan los comerciantes de verdad, no con fotos de stock." data-pl="Skieruj aparat na banana i poznaj jego dojrzałość w skali 1–5 z prostą wskazówką: zjedz dziś, poczekaj dwa dni, upiecz chlebek. Skalibrowane na skali prawdziwych handlowców, nie na zdjęciach stockowych.">Point the camera at a banana and get its ripeness on a 1–5 scale with a plain tip: eat today, wait two days, bake bread. Calibrated to the scale real traders use, not to stock photos.</p>
           </div>
         </article>
 
@@ -554,9 +561,9 @@
           <div class="sl-ph"><div class="phone sm"><img src="img/post.jpg" alt="Post details: taste, ripeness, price and would buy again" width="640" height="1308" loading="lazy"></div></div>
           <div class="sl-tx">
             <span class="sl-no" aria-hidden="true">02</span>
-            <span class="badge"><span data-en="Rating" data-uk="Оцінка">Rating</span></span>
-            <h3 data-en="Rate it" data-uk="Оціни">Rate it</h3>
-            <p data-en="Taste 1–5, sweetness, ripeness 1–5, price per kilo, the shop, and whether you’d buy it again. Peel the sticker into your collection." data-uk="Смак 1–5, солодкість, стиглість 1–5, ціна за кіло, магазин і чи купив би знову. Наліпку — в колекцію.">Taste 1–5, sweetness, ripeness 1–5, price per kilo, the shop, and whether you’d buy it again. Peel the sticker into your collection.</p>
+            <span class="badge"><span data-en="Rating" data-uk="Оцінка" data-de="Bewertung" data-es="Valoración" data-pl="Ocena">Rating</span></span>
+            <h3 data-en="Rate it" data-uk="Оціни" data-de="Bewerten" data-es="Puntúalo" data-pl="Oceń">Rate it</h3>
+            <p data-en="Taste 1–5, sweetness, ripeness 1–5, price per kilo, the shop, and whether you’d buy it again. Peel the sticker into your collection." data-uk="Смак 1–5, солодкість, стиглість 1–5, ціна за кіло, магазин і чи купив би знову. Наліпку — в колекцію." data-de="Geschmack 1–5, Süße, Reife 1–5, Preis pro Kilo, der Laden und ob du sie wieder kaufen würdest. Zieh den Sticker ab in deine Sammlung." data-es="Sabor 1–5, dulzor, madurez 1–5, precio por kilo, la tienda y si lo volverías a comprar. Despega la pegatina para tu colección." data-pl="Smak 1–5, słodycz, dojrzałość 1–5, cena za kilogram, sklep i czy kupiłbyś go znowu. Odklej naklejkę do swojej kolekcji.">Taste 1–5, sweetness, ripeness 1–5, price per kilo, the shop, and whether you’d buy it again. Peel the sticker into your collection.</p>
           </div>
         </article>
 
@@ -564,9 +571,9 @@
           <div class="sl-ph"><div class="phone sm"><img src="img/cosign.jpg" alt="Feed post with the “tasted it too” confirmation" width="640" height="1308" loading="lazy"></div></div>
           <div class="sl-tx">
             <span class="sl-no" aria-hidden="true">03</span>
-            <span class="badge"><span data-en="Social" data-uk="Соціальне">Social</span></span>
-            <h3 data-en="“I tasted it too”" data-uk="«Теж куштував»">“I tasted it too”</h3>
-            <p data-en="Bought the same banana? Confirm someone’s post with your own taste and ripeness. Three people agree and the rating stops being one person’s opinion." data-uk="Купив той самий банан? Підтверди чужий пост своєю оцінкою смаку і стиглості. Троє погодилися — і оцінка перестає бути думкою однієї людини.">Bought the same banana? Confirm someone’s post with your own taste and ripeness. Three people agree and the rating stops being one person’s opinion.</p>
+            <span class="badge"><span data-en="Social" data-uk="Соціальне" data-de="Sozial" data-es="Social" data-pl="Społeczność">Social</span></span>
+            <h3 data-en="“I tasted it too”" data-uk="«Теж куштував»" data-de="„Hab ich auch probiert“" data-es="«Yo también lo probé»" data-pl="„Też próbowałem”">“I tasted it too”</h3>
+            <p data-en="Bought the same banana? Confirm someone’s post with your own taste and ripeness. Three people agree and the rating stops being one person’s opinion." data-uk="Купив той самий банан? Підтверди чужий пост своєю оцінкою смаку і стиглості. Троє погодилися — і оцінка перестає бути думкою однієї людини." data-de="Dieselbe Banane gekauft? Bestätige einen Beitrag mit deinem eigenen Geschmack und Reifegrad. Drei Leute sind sich einig, und die Bewertung ist nicht mehr die Meinung einer einzelnen Person." data-es="¿Compraste el mismo plátano? Confirma la publicación de otra persona con tu propio sabor y madurez. Cuando tres personas coinciden, la nota deja de ser la opinión de una sola." data-pl="Kupiłeś tego samego banana? Potwierdź czyjś wpis własną oceną smaku i dojrzałości. Gdy zgodzą się trzy osoby, ocena przestaje być opinią jednej osoby.">Bought the same banana? Confirm someone’s post with your own taste and ripeness. Three people agree and the rating stops being one person’s opinion.</p>
           </div>
         </article>
 
@@ -574,10 +581,10 @@
           <div class="sl-ph"><div class="phone sm"><img src="img/map.jpg" alt="Map of Europe: stores coloured by banana ripeness with average taste scores" width="640" height="1308" loading="lazy"></div></div>
           <div class="sl-tx">
             <span class="sl-no" aria-hidden="true">04</span>
-            <span class="badge"><span data-en="Map" data-uk="Мапа">Map</span></span>
-            <h3 data-en="See the map" data-uk="Дивись мапу">See the map</h3>
-            <p class="story-big"><b class="story-stat" data-en="61,307" data-uk="61&nbsp;307">61,307</b> <span data-en="stores on the map" data-uk="магазинів на мапі">stores on the map</span></p>
-            <p data-en="Across Ukraine, Germany, Poland, France, Spain, Italy and Portugal. Filter by chain and radius; the shelf ripeness index shows where enough people rated." data-uk="Україна, Німеччина, Польща, Франція, Іспанія, Італія, Португалія. Фільтр за мережею і радіусом; індекс стиглості полиці — там, де оцінила достатня кількість людей.">Across Ukraine, Germany, Poland, France, Spain, Italy and Portugal. Filter by chain and radius; the shelf ripeness index shows where enough people rated.</p>
+            <span class="badge"><span data-en="Map" data-uk="Мапа" data-de="Karte" data-es="Mapa" data-pl="Mapa">Map</span></span>
+            <h3 data-en="See the map" data-uk="Дивись мапу" data-de="Zur Karte" data-es="Ver el mapa" data-pl="Zobacz mapę">See the map</h3>
+            <p class="story-big"><b class="story-stat" data-en="61,307" data-uk="61&nbsp;307" data-de="61.307" data-es="61.307" data-pl="61 307">61,307</b> <span data-en="stores on the map" data-uk="магазинів на мапі" data-de="Geschäfte auf der Karte" data-es="tiendas en el mapa" data-pl="sklepów na mapie">stores on the map</span></p>
+            <p data-en="Across Ukraine, Germany, Poland, France, Spain, Italy and Portugal. Filter by chain and radius; the shelf ripeness index shows where enough people rated." data-uk="Україна, Німеччина, Польща, Франція, Іспанія, Італія, Португалія. Фільтр за мережею і радіусом; індекс стиглості полиці — там, де оцінила достатня кількість людей." data-de="In der Ukraine, Deutschland, Polen, Frankreich, Spanien, Italien und Portugal. Filter nach Kette und Umkreis; der Regal-Reifeindex zeigt, wo genug Leute bewertet haben." data-es="En Ucrania, Alemania, Polonia, Francia, España, Italia y Portugal. Filtra por cadena y radio; el índice de madurez en el lineal muestra dónde ha puntuado suficiente gente." data-pl="W Ukrainie, Niemczech, Polsce, Francji, Hiszpanii, Włoszech i Portugalii. Filtruj po sieci i promieniu; indeks dojrzałości na półce pokazuje, gdzie oceniło wystarczająco dużo osób.">Across Ukraine, Germany, Poland, France, Spain, Italy and Portugal. Filter by chain and radius; the shelf ripeness index shows where enough people rated.</p>
           </div>
         </article>
 
@@ -597,33 +604,33 @@
 
   <section id="map">
     <div class="sec-head">
-      <p class="eyebrow" data-en="Live map" data-uk="Жива мапа">Live map</p>
-      <h2 data-en="Find a banana near you" data-uk="Знайди банан біля себе">Find a banana near you</h2>
-      <p data-en="Every number is a banana someone bought, photographed and rated. The colour shows how ripe it was. Zoom in and tap your own store." data-uk="Кожна цифра — банан, який хтось купив, сфотографував і оцінив. Колір показує стиглість. Наблизь і тапни на свій магазин.">Every number is a banana someone bought, photographed and rated. The colour shows how ripe it was. Zoom in and tap your own store.</p>
+      <p class="eyebrow" data-en="Live map" data-uk="Жива мапа" data-de="Live-Karte" data-es="Mapa en vivo" data-pl="Mapa na żywo">Live map</p>
+      <h2 data-en="Find a banana near you" data-uk="Знайди банан біля себе" data-de="Finde eine Banane in deiner Nähe" data-es="Encuentra un plátano cerca de ti" data-pl="Znajdź banana w pobliżu">Find a banana near you</h2>
+      <p data-en="Every number is a banana someone bought, photographed and rated. The colour shows how ripe it was. Zoom in and tap your own store." data-uk="Кожна цифра — банан, який хтось купив, сфотографував і оцінив. Колір показує стиглість. Наблизь і тапни на свій магазин." data-de="Jede Zahl ist eine Banane, die jemand gekauft, fotografiert und bewertet hat. Die Farbe zeigt den Reifegrad. Zoom heran und tippe auf deinen Laden." data-es="Cada número es un plátano que alguien compró, fotografió y puntuó. El color muestra lo maduro que estaba. Acerca el mapa y toca tu tienda." data-pl="Każda liczba to banan, którego ktoś kupił, sfotografował i ocenił. Kolor pokazuje, jak był dojrzały. Przybliż i stuknij swój sklep.">Every number is a banana someone bought, photographed and rated. The colour shows how ripe it was. Zoom in and tap your own store.</p>
     </div>
     <div class="lm" id="livemap">
       <div class="lm-map" role="application" aria-label="Map"></div>
-      <button type="button" class="lm-near"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2 4.5 20.3l.7.7L12 18l6.8 3 .7-.7z"/></svg><span data-en="Near me" data-uk="Біля мене">Near me</span></button>
+      <button type="button" class="lm-near"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2 4.5 20.3l.7.7L12 18l6.8 3 .7-.7z"/></svg><span data-en="Near me" data-uk="Біля мене" data-de="In meiner Nähe" data-es="Cerca de mí" data-pl="W pobliżu">Near me</span></button>
       <p class="lm-hint" hidden></p>
       <div class="lm-card" hidden></div>
     </div>
-    <p class="fine lm-fine" data-en="Your location stays in your browser: we use it only to centre the map and never save it." data-uk="Твоє місце розташування лишається в браузері: воно потрібне лише щоб показати мапу поруч, ми його не зберігаємо.">Your location stays in your browser: we use it only to centre the map and never save it.</p>
+    <p class="fine lm-fine" data-en="Your location stays in your browser: we use it only to centre the map and never save it." data-uk="Твоє місце розташування лишається в браузері: воно потрібне лише щоб показати мапу поруч, ми його не зберігаємо." data-de="Dein Standort bleibt in deinem Browser: Wir nutzen ihn nur, um die Karte zu zentrieren, und speichern ihn nie." data-es="Tu ubicación se queda en tu navegador: solo la usamos para centrar el mapa y nunca la guardamos." data-pl="Twoja lokalizacja zostaje w przeglądarce: używamy jej tylko do wyśrodkowania mapy i nigdy jej nie zapisujemy.">Your location stays in your browser: we use it only to centre the map and never save it.</p>
   </section>
 
   <section id="game">
     <div class="sec-head">
-      <p class="eyebrow" data-en="Game of the week" data-uk="Гра тижня">Game of the week</p>
-      <h2 data-en="Guess the ripeness" data-uk="Вгадай стиглість">Guess the ripeness</h2>
-      <p data-en="Five real bananas from nanafeed. Tap how ripe you think each one is. New bananas every Monday." data-uk="П’ять справжніх бананів з nanafeed. Тапни, наскільки кожен стиглий. Нові банани щопонеділка.">Five real bananas from nanafeed. Tap how ripe you think each one is. New bananas every Monday.</p>
+      <p class="eyebrow" data-en="Game of the week" data-uk="Гра тижня" data-de="Spiel der Woche" data-es="Juego de la semana" data-pl="Gra tygodnia">Game of the week</p>
+      <h2 data-en="Guess the ripeness" data-uk="Вгадай стиглість" data-de="Errate die Reife" data-es="Adivina la madurez" data-pl="Zgadnij dojrzałość">Guess the ripeness</h2>
+      <p data-en="Five real bananas from nanafeed. Tap how ripe you think each one is. New bananas every Monday." data-uk="П’ять справжніх бананів з nanafeed. Тапни, наскільки кожен стиглий. Нові банани щопонеділка." data-de="Fünf echte Bananen aus nanafeed. Tippe, wie reif jede ist. Jeden Montag neue Bananen." data-es="Cinco plátanos reales de nanafeed. Toca lo maduro que crees que está cada uno. Plátanos nuevos cada lunes." data-pl="Pięć prawdziwych bananów z nanafeed. Stuknij, jak dojrzały jest każdy z nich. Nowe banany w każdy poniedziałek.">Five real bananas from nanafeed. Tap how ripe you think each one is. New bananas every Monday.</p>
     </div>
     <div class="g" id="nfgame"><div class="g-stage"></div></div>
   </section>
 
   <section id="ripe">
     <div class="sec-head">
-      <p class="eyebrow" data-en="Ripeness meter" data-uk="Стигломір">Ripeness meter</p>
-      <h2 data-en="When to eat your banana?" data-uk="Коли їсти твій банан?">When to eat your banana?</h2>
-      <p data-en="Snap your banana. The same AI as in the app reads the peel and tells you: wait, eat today, or bake bread." data-uk="Сфотографуй свій банан. Той самий ШІ, що й у застосунку, прочитає шкірку і скаже: чекати, їсти сьогодні чи пекти хліб.">Snap your banana. The same AI as in the app reads the peel and tells you: wait, eat today, or bake bread.</p>
+      <p class="eyebrow" data-en="Ripeness meter" data-uk="Стигломір" data-de="Reifemesser" data-es="Medidor de madurez" data-pl="Miernik dojrzałości">Ripeness meter</p>
+      <h2 data-en="When to eat your banana?" data-uk="Коли їсти твій банан?" data-de="Wann solltest du deine Banane essen?" data-es="¿Cuándo comerte tu plátano?" data-pl="Kiedy zjeść twojego banana?">When to eat your banana?</h2>
+      <p data-en="Snap your banana. The same AI as in the app reads the peel and tells you: wait, eat today, or bake bread." data-uk="Сфотографуй свій банан. Той самий ШІ, що й у застосунку, прочитає шкірку і скаже: чекати, їсти сьогодні чи пекти хліб." data-de="Fotografiere deine Banane. Dieselbe KI wie in der App liest die Schale und sagt dir: warten, heute essen oder Brot backen." data-es="Hazle una foto a tu plátano. La misma IA que en la app lee la piel y te dice: espera, cómelo hoy o haz bizcocho." data-pl="Zrób zdjęcie banana. Ta sama AI co w aplikacji odczyta skórkę i powie ci: poczekaj, zjedz dziś albo upiecz chlebek.">Snap your banana. The same AI as in the app reads the peel and tells you: wait, eat today, or bake bread.</p>
     </div>
     <div class="r" id="ripe-box">
       <div class="r-out"></div>
@@ -635,8 +642,8 @@
   <section id="get">
     <div class="cta-final">
       <div class="cta-copy">
-        <h2 data-en="Your next banana is waiting." data-uk="Твій наступний банан чекає на оцінку.">Your next banana is waiting.</h2>
-        <p class="fine" data-en="Free. 30 seconds. One honest rating." data-uk="Безкоштовно. 30 секунд. Одна чесна оцінка.">Free. 30 seconds. One honest rating.</p>
+        <h2 data-en="Your next banana is waiting." data-uk="Твій наступний банан чекає на оцінку." data-de="Deine nächste Banane wartet." data-es="Tu próximo plátano te espera." data-pl="Twój następny banan czeka.">Your next banana is waiting.</h2>
+        <p class="fine" data-en="Free. 30 seconds. One honest rating." data-uk="Безкоштовно. 30 секунд. Одна чесна оцінка." data-de="Kostenlos. 30 Sekunden. Eine ehrliche Bewertung." data-es="Gratis. 30 segundos. Una valoración honesta." data-pl="Za darmo. 30 sekund. Jedna szczera ocena.">Free. 30 seconds. One honest rating.</p>
         <div class="cta">
           <a class="appstore" href="https://apps.apple.com/app/id6766258928" target="_blank" rel="noopener">
             <img src="img/app-store-badge.svg" alt="Download on the App Store" width="162" height="54">
@@ -648,7 +655,7 @@
       </div>
       <div class="qr-card">
         <svg class="qr" viewBox="0 0 33 33" shape-rendering="crispEdges" role="img" aria-label="QR code for nanafeed.io/get"><rect width="33" height="33" fill="#fff"/><path d="M4 4h7v1h-7zM13 4h1v1h-1zM17 4h1v1h-1zM20 4h1v1h-1zM22 4h7v1h-7zM4 5h1v1h-1zM10 5h1v1h-1zM13 5h3v1h-3zM19 5h1v1h-1zM22 5h1v1h-1zM28 5h1v1h-1zM4 6h1v1h-1zM6 6h3v1h-3zM10 6h1v1h-1zM12 6h2v1h-2zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM24 6h3v1h-3zM28 6h1v1h-1zM4 7h1v1h-1zM6 7h3v1h-3zM10 7h1v1h-1zM12 7h7v1h-7zM22 7h1v1h-1zM24 7h3v1h-3zM28 7h1v1h-1zM4 8h1v1h-1zM6 8h3v1h-3zM10 8h1v1h-1zM12 8h6v1h-6zM22 8h1v1h-1zM24 8h3v1h-3zM28 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM12 9h1v1h-1zM17 9h3v1h-3zM22 9h1v1h-1zM28 9h1v1h-1zM4 10h7v1h-7zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h7v1h-7zM12 11h5v1h-5zM18 11h3v1h-3zM4 12h1v1h-1zM6 12h5v1h-5zM16 12h2v1h-2zM19 12h1v1h-1zM22 12h5v1h-5zM6 13h4v1h-4zM11 13h2v1h-2zM14 13h1v1h-1zM17 13h1v1h-1zM20 13h1v1h-1zM23 13h1v1h-1zM27 13h1v1h-1zM8 14h3v1h-3zM12 14h1v1h-1zM16 14h5v1h-5zM22 14h1v1h-1zM24 14h2v1h-2zM27 14h2v1h-2zM4 15h2v1h-2zM7 15h2v1h-2zM11 15h3v1h-3zM18 15h7v1h-7zM28 15h1v1h-1zM4 16h2v1h-2zM9 16h2v1h-2zM13 16h7v1h-7zM21 16h2v1h-2zM24 16h1v1h-1zM26 16h3v1h-3zM4 17h1v1h-1zM6 17h1v1h-1zM9 17h1v1h-1zM11 17h2v1h-2zM20 17h1v1h-1zM23 17h1v1h-1zM25 17h1v1h-1zM27 17h1v1h-1zM4 18h1v1h-1zM10 18h1v1h-1zM12 18h10v1h-10zM23 18h3v1h-3zM27 18h2v1h-2zM4 19h1v1h-1zM7 19h1v1h-1zM13 19h3v1h-3zM18 19h3v1h-3zM23 19h2v1h-2zM28 19h1v1h-1zM4 20h1v1h-1zM6 20h1v1h-1zM8 20h3v1h-3zM13 20h3v1h-3zM17 20h8v1h-8zM26 20h1v1h-1zM12 21h3v1h-3zM16 21h1v1h-1zM19 21h2v1h-2zM24 21h2v1h-2zM4 22h7v1h-7zM13 22h1v1h-1zM18 22h1v1h-1zM20 22h1v1h-1zM22 22h1v1h-1zM24 22h1v1h-1zM26 22h3v1h-3zM4 23h1v1h-1zM10 23h1v1h-1zM12 23h2v1h-2zM16 23h1v1h-1zM18 23h1v1h-1zM20 23h1v1h-1zM24 23h2v1h-2zM27 23h1v1h-1zM4 24h1v1h-1zM6 24h3v1h-3zM10 24h1v1h-1zM12 24h1v1h-1zM14 24h1v1h-1zM16 24h9v1h-9zM26 24h3v1h-3zM4 25h1v1h-1zM6 25h3v1h-3zM10 25h1v1h-1zM12 25h1v1h-1zM14 25h1v1h-1zM18 25h5v1h-5zM24 25h5v1h-5zM4 26h1v1h-1zM6 26h3v1h-3zM10 26h1v1h-1zM12 26h2v1h-2zM15 26h2v1h-2zM18 26h1v1h-1zM25 26h2v1h-2zM28 26h1v1h-1zM4 27h1v1h-1zM10 27h1v1h-1zM13 27h3v1h-3zM19 27h2v1h-2zM22 27h4v1h-4zM28 27h1v1h-1zM4 28h7v1h-7zM12 28h1v1h-1zM15 28h2v1h-2zM21 28h8v1h-8z" fill="#0F1A4D"/></svg>
-        <p class="qr-cap" data-en="Point your phone camera here" data-uk="Наведи камеру телефона">Point your phone camera here</p>
+        <p class="qr-cap" data-en="Point your phone camera here" data-uk="Наведи камеру телефона" data-de="Halte deine Handykamera hierauf" data-es="Apunta aquí con la cámara del móvil" data-pl="Skieruj tu aparat telefonu">Point your phone camera here</p>
       </div>
     </div>
   </section>
@@ -656,25 +663,25 @@
   <section id="data">
     <div class="data">
       <div>
-        <p class="eyebrow" data-en="For retailers and brands" data-uk="Для мереж і брендів">For retailers and brands</p>
-        <h2 data-en="The shelf, seen by the people who buy from it" data-uk="Полиця очима тих, хто з неї купує">The shelf, seen by the people who buy from it</h2>
+        <p class="eyebrow" data-en="For retailers and brands" data-uk="Для мереж і брендів" data-de="Für Handel und Marken" data-es="Para cadenas y marcas" data-pl="Dla sieci handlowych i marek">For retailers and brands</p>
+        <h2 data-en="The shelf, seen by the people who buy from it" data-uk="Полиця очима тих, хто з неї купує" data-de="Das Regal, gesehen von denen, die dort kaufen" data-es="El lineal, visto por quienes compran en él" data-pl="Półka oczami tych, którzy z niej kupują">The shelf, seen by the people who buy from it</h2>
         <p data-en="Every post is a photo-verified data point: brand, price per kilo, ripeness on the shelf, taste after purchase, store and date. Aggregated by chain and city it becomes something no audit gives you: how your bananas actually taste to customers, and how they compare to the shop across the street. We are collecting now and will share the first reports with partner chains after launch."
-           data-uk="Кожен пост — це верифікована фотографією точка даних: бренд, ціна за кіло, стиглість на полиці, смак після покупки, магазин і дата. Зведені за мережами й містами, ці дані стають тим, чого не дає жоден аудит: як твої банани насправді смакують покупцям і як вони виглядають поруч із магазином через дорогу. Ми збираємо зараз і поділимося першими звітами з мережами-партнерами після запуску.">Every post is a photo-verified data point: brand, price per kilo, ripeness on the shelf, taste after purchase, store and date. Aggregated by chain and city it becomes something no audit gives you: how your bananas actually taste to customers, and how they compare to the shop across the street. We are collecting now and will share the first reports with partner chains after launch.</p>
-        <a class="mail" href="mailto:maksym@bananiv.com"><span data-en="Talk to us" data-uk="Напишіть нам">Talk to us</span> · maksym@bananiv.com</a>
+           data-uk="Кожен пост — це верифікована фотографією точка даних: бренд, ціна за кіло, стиглість на полиці, смак після покупки, магазин і дата. Зведені за мережами й містами, ці дані стають тим, чого не дає жоден аудит: як твої банани насправді смакують покупцям і як вони виглядають поруч із магазином через дорогу. Ми збираємо зараз і поділимося першими звітами з мережами-партнерами після запуску." data-de="Jeder Beitrag ist ein per Foto verifizierter Datenpunkt: Marke, Preis pro Kilo, Reife im Regal, Geschmack nach dem Kauf, Laden und Datum. Nach Kette und Stadt zusammengefasst ergibt das, was kein Audit liefert: wie deine Bananen Kunden wirklich schmecken und wie sie im Vergleich zum Laden gegenüber abschneiden. Wir sammeln jetzt und teilen die ersten Berichte nach dem Start mit Partnerketten." data-es="Cada publicación es un dato verificado con foto: marca, precio por kilo, madurez en el lineal, sabor tras la compra, tienda y fecha. Agregado por cadena y ciudad, se convierte en algo que ninguna auditoría te da: cómo saben de verdad tus plátanos a los clientes y cómo se comparan con la tienda de enfrente. Estamos recopilando ahora y compartiremos los primeros informes con cadenas socias tras el lanzamiento." data-pl="Każdy wpis to zweryfikowany zdjęciem punkt danych: marka, cena za kilogram, dojrzałość na półce, smak po zakupie, sklep i data. Zebrane według sieci i miast dają to, czego nie da żaden audyt: jak twoje banany naprawdę smakują klientom i jak wypadają na tle sklepu po drugiej stronie ulicy. Zbieramy dane teraz, a pierwsze raporty udostępnimy sieciom partnerskim po starcie.">Every post is a photo-verified data point: brand, price per kilo, ripeness on the shelf, taste after purchase, store and date. Aggregated by chain and city it becomes something no audit gives you: how your bananas actually taste to customers, and how they compare to the shop across the street. We are collecting now and will share the first reports with partner chains after launch.</p>
+        <a class="mail" href="mailto:maksym@bananiv.com"><span data-en="Talk to us" data-uk="Напишіть нам" data-de="Schreib uns" data-es="Escríbenos" data-pl="Napisz do nas">Talk to us</span> · maksym@bananiv.com</a>
       </div>
       <div class="nums">
-        <div class="n"><b>7</b><span data-en="countries of purchase" data-uk="країн, де купував">countries of purchase</span></div>
-        <div class="n"><b data-en="61,307" data-uk="61&nbsp;307">61,307</b><span data-en="stores on the map" data-uk="магазинів на мапі">stores on the map</span></div>
+        <div class="n"><b>7</b><span data-en="countries of purchase" data-uk="країн, де купував" data-de="Länder, in denen gekauft wurde" data-es="países de compra" data-pl="krajów zakupu">countries of purchase</span></div>
+        <div class="n"><b data-en="61,307" data-uk="61&nbsp;307" data-de="61.307" data-es="61.307" data-pl="61 307">61,307</b><span data-en="stores on the map" data-uk="магазинів на мапі" data-de="Geschäfte auf der Karte" data-es="tiendas en el mapa" data-pl="sklepów na mapie">stores on the map</span></div>
       </div>
     </div>
   </section>
 
   <footer>
-    <div>© 2026 Bananiv GmbH · Frankfurt am Main · <span data-en="Bananas are our day job." data-uk="Банани — наша основна робота.">Bananas are our day job.</span></div>
+    <div>© 2026 Bananiv GmbH · Frankfurt am Main · <span data-en="Bananas are our day job." data-uk="Банани — наша основна робота." data-de="Bananen sind unser Hauptberuf." data-es="Los plátanos son nuestro trabajo." data-pl="Banany to nasza codzienna praca.">Bananas are our day job.</span></div>
     <nav>
-      <a href="/privacy" data-en="Privacy" data-uk="Приватність">Privacy</a>
-      <a href="/terms" data-en="Terms" data-uk="Умови">Terms</a>
-      <a href="/delete-account" data-en="Delete account" data-uk="Видалити акаунт">Delete account</a>
+      <a href="/privacy" data-en="Privacy" data-uk="Приватність" data-de="Datenschutz" data-es="Privacidad" data-pl="Prywatność">Privacy</a>
+      <a href="/terms" data-en="Terms" data-uk="Умови" data-de="Nutzungsbedingungen" data-es="Condiciones" data-pl="Regulamin">Terms</a>
+      <a href="/delete-account" data-en="Delete account" data-uk="Видалити акаунт" data-de="Konto löschen" data-es="Eliminar cuenta" data-pl="Usuń konto">Delete account</a>
       <a href="/impressum">Impressum</a>
       <a href="https://bananiv.com" target="_blank" rel="noopener">bananiv.com</a>
     </nav>
@@ -683,9 +690,10 @@
 
 <script>
 (function(){
-  var KEY='nf-lang';
+  var KEY='nf-lang', LANGS=['en','uk','de','es','pl'];
   function apply(lang){
-    document.documentElement.lang = lang==='uk' ? 'uk' : 'en';
+    if (LANGS.indexOf(lang) < 0) lang = 'en';
+    document.documentElement.lang = lang;
     document.querySelectorAll('[data-en]').forEach(function(el){
       var v = el.getAttribute('data-'+lang) || el.getAttribute('data-en');
       if (v !== null) el.innerHTML = v;
@@ -694,7 +702,7 @@
     try{ localStorage.setItem(KEY, lang); }catch(e){}
   }
   var start='en';
-  try{ start = localStorage.getItem(KEY) || ((navigator.language||'').toLowerCase().indexOf('uk')===0 ? 'uk' : 'en'); }catch(e){}
+  try{ var nl=(navigator.language||'').toLowerCase().slice(0,2); start = localStorage.getItem(KEY) || (LANGS.indexOf(nl)>=0 ? nl : 'en'); }catch(e){}
   apply(start);
   document.querySelectorAll('.lang button').forEach(function(b){ b.addEventListener('click', function(){ apply(b.dataset.lang); }); });
 })();
@@ -861,8 +869,8 @@ try {
   /* ---------- kept: marker, counters, hero float, cursor tilt ---------- */
   requestAnimationFrame(() => requestAnimationFrame(() => html.classList.add('mk')));
 
-  const lang = () => html.lang === 'uk' ? 'uk' : 'en';
-  const group = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, lang() === 'uk' ? ' ' : ',');
+  const lang = () => html.lang || 'en';
+  const group = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, { uk: '\u00a0', pl: '\u00a0', de: '.', es: '.' }[lang()] || ',');
   const settle = (el, v) => el.innerHTML = el.getAttribute('data-' + lang()) || group(v);
   /* counts the figures once their block scrolls into view */
   const counter = (els, box) => {

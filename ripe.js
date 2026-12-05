@@ -13,7 +13,7 @@
       names: ['Green', 'Almost ripe', 'Ripe', 'Very ripe', 'Overripe'],
       tips: ['Give it 4–5 days on the counter.', 'Two or three more days.', 'Tomorrow or the day after. Perfect for the week.', 'Eat it today. Peak sweetness.', 'Time for banana bread.'],
       no: 'That doesn’t look like a banana to us. Try a photo where the banana fills the frame.',
-      full: 'The meter is resting, too many bananas today. Try again later — or in the app, any time.',
+      full: 'The meter is resting, too many bananas today. Try again later, or check it in the app.',
       err: 'Something went wrong. Try another photo.',
       cta: 'Rate it in the app', note: 'Your photo is only used for this check and is not saved.'
     },
@@ -22,9 +22,36 @@
       names: ['Зелений', 'Майже стиглий', 'Стиглий', 'Дуже стиглий', 'Перестиглий'],
       tips: ['Дай йому 4–5 днів полежати.', 'Ще два-три дні.', 'Завтра-післязавтра. Ідеально на тиждень.', 'Їж сьогодні. Пік солодкості.', 'Час для бананового хліба.'],
       no: 'Схоже, це не банан. Спробуй фото, де банан займає весь кадр.',
-      full: 'Стигломір відпочиває: сьогодні забагато бананів. Спробуй пізніше або в застосунку, там без обмежень.',
+      full: 'Стигломір відпочиває: сьогодні забагато бананів. Спробуй пізніше або перевір у застосунку.',
       err: 'Щось пішло не так. Спробуй інше фото.',
       cta: 'Оцінити у застосунку', note: 'Фото потрібне тільки для цієї перевірки і не зберігається.'
+    },
+    de: {
+      pick: 'Meine Banane prüfen', again: 'Noch eine prüfen', busy: 'Ich schaue mir die Schale an…',
+      names: ['Grün', 'Fast reif', 'Reif', 'Sehr reif', 'Überreif'],
+      tips: ['Gib ihr 4–5 Tage auf der Arbeitsplatte.', 'Noch zwei, drei Tage.', 'Morgen oder übermorgen. Perfekt für die Woche.', 'Heute essen. Am süßesten.', 'Zeit für Bananenbrot.'],
+      no: 'Das sieht für uns nicht nach einer Banane aus. Versuch ein Foto, auf dem die Banane das Bild füllt.',
+      full: 'Der Reifemesser macht Pause, heute waren es zu viele Bananen. Versuch es später oder prüf sie in der App.',
+      err: 'Etwas ist schiefgelaufen. Versuch ein anderes Foto.',
+      cta: 'In der App bewerten', note: 'Dein Foto wird nur für diese Prüfung genutzt und nicht gespeichert.'
+    },
+    es: {
+      pick: 'Comprobar mi plátano', again: 'Comprobar otro', busy: 'Mirando la piel…',
+      names: ['Verde', 'Casi maduro', 'Maduro', 'Muy maduro', 'Pasado'],
+      tips: ['Déjalo 4–5 días en la encimera.', 'Dos o tres días más.', 'Mañana o pasado. Perfecto para la semana.', 'Cómelo hoy. En su punto más dulce.', 'Hora de hacer bizcocho de plátano.'],
+      no: 'Eso no nos parece un plátano. Prueba con una foto donde el plátano llene el encuadre.',
+      full: 'El medidor está descansando: hoy ha habido demasiados plátanos. Prueba más tarde o compruébalo en la app.',
+      err: 'Algo ha fallado. Prueba con otra foto.',
+      cta: 'Puntúalo en la app', note: 'Tu foto solo se usa para esta comprobación y no se guarda.'
+    },
+    pl: {
+      pick: 'Sprawdź mojego banana', again: 'Sprawdź kolejnego', busy: 'Oglądam skórkę…',
+      names: ['Zielony', 'Prawie dojrzały', 'Dojrzały', 'Bardzo dojrzały', 'Przejrzały'],
+      tips: ['Daj mu 4–5 dni poleżeć.', 'Jeszcze dwa, trzy dni.', 'Jutro albo pojutrze. Idealny na cały tydzień.', 'Zjedz dziś. Najsłodszy moment.', 'Czas na chlebek bananowy.'],
+      no: 'To nie wygląda nam na banana. Spróbuj zdjęcia, na którym banan wypełnia kadr.',
+      full: 'Miernik odpoczywa, dziś było za dużo bananów. Spróbuj później albo sprawdź w aplikacji.',
+      err: 'Coś poszło nie tak. Spróbuj innego zdjęcia.',
+      cta: 'Oceń w aplikacji', note: 'Twoje zdjęcie służy tylko do tego sprawdzenia i nie jest zapisywane.'
     }
   };
   function t(k) { return (T[document.documentElement.lang] || T.en)[k]; }

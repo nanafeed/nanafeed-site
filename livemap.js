@@ -22,13 +22,31 @@
           unrated: 'Цей магазин ще ніхто не оцінив. Будь першим.', chain: 'по мережі',
           taste: 'Смак', ripe: 'Стиглість', place: 'Бананова точка',
           cta: 'Оцінити свій банан у застосунку', err: 'Мапа не завантажилась. Спробуй за хвилину.',
-          ripeWord: ['', 'зелений', 'майже стиглий', 'стиглий', 'дуже стиглий', 'перестиглий'] }
+          ripeWord: ['', 'зелений', 'майже стиглий', 'стиглий', 'дуже стиглий', 'перестиглий'] },
+    de: { near: 'In meiner Nähe', loading: 'Geschäfte werden geladen…', denied: 'Standort ist aus. Zieh einfach die Karte.',
+          unrated: 'Diesen Laden hat noch niemand bewertet. Sei der Erste.', chain: 'in der ganzen Kette',
+          taste: 'Geschmack', ripe: 'Reife', place: 'Bananen-Ort',
+          cta: 'Bewerte deine Banane in der App', err: 'Die Karte hat nicht geladen. Versuch es in einer Minute.',
+          ripeWord: ['', 'grün', 'fast reif', 'reif', 'sehr reif', 'überreif'] },
+    es: { near: 'Cerca de mí', loading: 'Cargando tiendas…', denied: 'La ubicación está desactivada. Arrastra el mapa.',
+          unrated: 'Nadie ha puntuado esta tienda todavía. Sé el primero.', chain: 'en toda la cadena',
+          taste: 'Sabor', ripe: 'Madurez', place: 'Punto platanero',
+          cta: 'Puntúa tu plátano en la app', err: 'El mapa no se ha cargado. Prueba en un minuto.',
+          ripeWord: ['', 'verde', 'casi maduro', 'maduro', 'muy maduro', 'pasado'] },
+    pl: { near: 'W pobliżu', loading: 'Ładuję sklepy…', denied: 'Lokalizacja jest wyłączona. Przesuń mapę.',
+          unrated: 'Nikt jeszcze nie ocenił tego sklepu. Bądź pierwszy.', chain: 'w całej sieci',
+          taste: 'Smak', ripe: 'Dojrzałość', place: 'Bananowe miejsce',
+          cta: 'Oceń swojego banana w aplikacji', err: 'Mapa się nie załadowała. Spróbuj za minutę.',
+          ripeWord: ['', 'zielony', 'prawie dojrzały', 'dojrzały', 'bardzo dojrzały', 'przejrzały'] }
   };
-  function lang() { return document.documentElement.lang === 'uk' ? 'uk' : 'en'; }
+  function lang() { return T[document.documentElement.lang] ? document.documentElement.lang : 'en'; }
   function t(k) { return T[lang()][k]; }
   function ratings(n) {
-    if (lang() !== 'uk') return n + (n === 1 ? ' rating' : ' ratings');
-    var a = n % 10, b = n % 100;
+    var L = lang(), a = n % 10, b = n % 100, few = a >= 2 && a <= 4 && (b < 12 || b > 14);
+    if (L === 'de') return n + (n === 1 ? ' Bewertung' : ' Bewertungen');
+    if (L === 'es') return n + (n === 1 ? ' valoración' : ' valoraciones');
+    if (L === 'pl') return n + (n === 1 ? ' ocena' : few ? ' oceny' : ' ocen');
+    if (L !== 'uk') return n + (n === 1 ? ' rating' : ' ratings');
     return n + (a === 1 && b !== 11 ? ' оцінка' : (a >= 2 && a <= 4 && (b < 12 || b > 14) ? ' оцінки' : ' оцінок'));
   }
   /* same ripeness colours as the app: green, yellow, orange, brown */

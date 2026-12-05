@@ -10,10 +10,12 @@
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var API = 'https://dmjjvialipouthauhtgd.supabase.co/rest/v1/';
   var KEY = 'sb_publishable_k2-yC7vAlWVU0QhOGAwHtA_Ihncnbln';
-  function lang() { return html.lang === 'uk' ? 'uk' : 'en'; }
+  function lang() { return RIPE[html.lang] ? html.lang : 'en'; }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function get(p) { return fetch(API + p, { headers: { apikey: KEY, Authorization: 'Bearer ' + KEY } }).then(function (r) { if (!r.ok) throw 0; return r.json(); }); }
-  var RIPE = { en: ['', 'green', 'almost ripe', 'ripe', 'very ripe', 'overripe'], uk: ['', 'зелений', 'майже стиглий', 'стиглий', 'дуже стиглий', 'перестиглий'] };
+  var RIPE = { en: ['', 'green', 'almost ripe', 'ripe', 'very ripe', 'overripe'], uk: ['', 'зелений', 'майже стиглий', 'стиглий', 'дуже стиглий', 'перестиглий'],
+    de: ['', 'grün', 'fast reif', 'reif', 'sehr reif', 'überreif'], es: ['', 'verde', 'casi maduro', 'maduro', 'muy maduro', 'pasado'],
+    pl: ['', 'zielony', 'prawie dojrzały', 'dojrzały', 'bardzo dojrzały', 'przejrzały'] };
   function ripeColor(r) { return r < 2.5 ? '#4CAF50' : r < 3.5 ? '#F5C800' : r < 4.5 ? '#F0792B' : '#8A4A1C'; }
   function ripeInk(r) { return r >= 2.5 && r < 3.5 ? '#0D1526' : '#FFFFFF'; }
 
@@ -81,7 +83,8 @@
   onScroll();
 
   /* ---------- 3. stickers slap onto headings ---------- */
-  var STICK = { map: { en: 'LIVE', uk: 'НАЖИВО' }, game: { en: 'NEW', uk: 'НОВЕ' }, ripe: { en: 'AI', uk: 'ШІ' }, get: { en: 'FREE', uk: 'БЕЗКОШТОВНО' } };
+  var STICK = { map: { en: 'LIVE', uk: 'НАЖИВО', de: 'LIVE', es: 'EN VIVO', pl: 'NA ŻYWO' }, game: { en: 'NEW', uk: 'НОВЕ', de: 'NEU', es: 'NUEVO', pl: 'NOWOŚĆ' },
+    ripe: { en: 'AI', uk: 'ШІ', de: 'KI', es: 'IA', pl: 'AI' }, get: { en: 'FREE', uk: 'БЕЗКОШТОВНО', de: 'GRATIS', es: 'GRATIS', pl: 'ZA DARMO' } };
   /* ---------- 5. headings rise word by word ---------- */
   function split(h) {
     var text = h.textContent; h.textContent = '';

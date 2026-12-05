@@ -43,14 +43,58 @@
       poll: 'А який банан тобі найсмачніший?', thanks: 'Дякую! Голос зараховано.', votes: ['голос', 'голоси', 'голосів'],
       orig: { ec: 'Еквадор', co: 'Колумбія', cr: 'Коста-Ріка', pa: 'Панама', ic: 'Канари', any: 'Будь-який жовтий' },
       err: 'Банани не завантажились. Спробуй за хвилину.'
+    },
+    de: {
+      start: 'Spielen', sub: '5 Bananen · 30 Sekunden', round: 'Banane', of: 'von', q: 'Wie reif ist sie?',
+      ripe: ['Grün', 'Fast', 'Reif', 'Sehr reif', 'Überreif'],
+      hit: 'Volltreffer!', near: 'Knapp', miss: 'Daneben', real: 'Tatsächlich',
+      next: 'Nächste Banane', finish: 'Mein Ergebnis',
+      ranks: ['Schon mal eine Banane gesehen?', 'Du kaufst nach Augenmaß', 'Du kennst das Regal', 'Bananen-Sommelier'],
+      score: 'Punkte von 10', again: 'Nochmal spielen', share: 'Ergebnis teilen', copied: 'Link kopiert',
+      shareText: function (s, r) { return 'Ich habe ' + s + '/10 bei „Errate die Reife“ geschafft: „' + r + '“. Schaffst du mehr?'; }, cardScore: 'Punkte von 10', cardGame: 'Errate die Reife', newIn: 'Neue Bananen in', days: ['Tag', 'Tagen'], today: 'Neue Bananen am Montag',
+      cta: 'Bewerte deine Banane in der App', played: 'Dein Ergebnis diese Woche',
+      poll: 'Welche Banane schmeckt dir am besten?', thanks: 'Danke! Deine Stimme zählt.', votes: ['Stimme', 'Stimmen'],
+      orig: { ec: 'Ecuador', co: 'Kolumbien', cr: 'Costa Rica', pa: 'Panama', ic: 'Kanaren', any: 'Hauptsache gelb' },
+      err: 'Die Bananen haben nicht geladen. Versuch es in einer Minute.'
+    },
+    es: {
+      start: 'Jugar', sub: '5 plátanos · 30 segundos', round: 'Plátano', of: 'de', q: '¿Cómo de maduro está?',
+      ripe: ['Verde', 'Casi', 'Maduro', 'Muy maduro', 'Pasado'],
+      hit: '¡Clavado!', near: 'Casi', miss: 'Fallo', real: 'En realidad',
+      next: 'Siguiente plátano', finish: 'Ver mi nota',
+      ranks: ['¿Has visto alguna vez un plátano?', 'Compras a ojo', 'Conoces el lineal', 'Sumiller de plátanos'],
+      score: 'puntos de 10', again: 'Jugar otra vez', share: 'Compartir mi nota', copied: 'Enlace copiado',
+      shareText: function (s, r) { return 'He sacado ' + s + '/10 en «Adivina la madurez»: «' + r + '». ¿Me superas?'; }, cardScore: 'puntos de 10', cardGame: 'Adivina la madurez', newIn: 'Plátanos nuevos en', days: ['día', 'días'], today: 'Plátanos nuevos el lunes',
+      cta: 'Puntúa tu plátano en la app', played: 'Tu nota de esta semana',
+      poll: '¿Qué plátano te sabe mejor?', thanks: '¡Gracias! Tu voto cuenta.', votes: ['voto', 'votos'],
+      orig: { ec: 'Ecuador', co: 'Colombia', cr: 'Costa Rica', pa: 'Panamá', ic: 'Canarias', any: 'Cualquiera amarillo' },
+      err: 'Los plátanos no se han cargado. Prueba en un minuto.'
+    },
+    pl: {
+      start: 'Graj', sub: '5 bananów · 30 sekund', round: 'Banan', of: 'z', q: 'Jak bardzo jest dojrzały?',
+      ripe: ['Zielony', 'Prawie', 'Dojrzały', 'Bardzo dojrzały', 'Przejrzały'],
+      hit: 'Trafione!', near: 'Blisko', miss: 'Pudło', real: 'Naprawdę',
+      next: 'Następny banan', finish: 'Mój wynik',
+      ranks: ['Widziałeś kiedyś banana?', 'Kupujesz na oko', 'Znasz półkę', 'Bananowy sommelier'],
+      score: 'punktów z 10', again: 'Zagraj jeszcze raz', share: 'Udostępnij wynik', copied: 'Link skopiowany',
+      shareText: function (s, r) { return 'Mam ' + s + '/10 w grze „Zgadnij dojrzałość”: „' + r + '”. Pobijesz mnie?'; }, cardScore: 'punktów z 10', cardGame: 'Zgadnij dojrzałość', newIn: 'Nowe banany za', days: ['dzień', 'dni', 'dni'], today: 'Nowe banany w poniedziałek',
+      cta: 'Oceń swojego banana w aplikacji', played: 'Twój wynik w tym tygodniu',
+      poll: 'Który banan smakuje ci najbardziej?', thanks: 'Dzięki! Twój głos się liczy.', votes: ['głos', 'głosy', 'głosów'],
+      orig: { ec: 'Ekwador', co: 'Kolumbia', cr: 'Kostaryka', pa: 'Panama', ic: 'Wyspy Kanaryjskie', any: 'Byle żółty' },
+      err: 'Banany się nie załadowały. Spróbuj za minutę.'
     }
   };
   var CUK = { 'Ecuador': 'Еквадор', 'Colombia': 'Колумбія', 'Costa Rica': 'Коста-Ріка', 'Panama': 'Панама', 'Canary Islands': 'Канари', 'Guatemala': 'Гватемала', 'Peru': 'Перу', 'Spain': 'Іспанія', 'Dominican Republic': 'Домінікана', 'Honduras': 'Гондурас', 'Mexico': 'Мексика' };
-  function country(c) { return lang() === 'uk' && CUK[c] ? CUK[c] : c; }
-  function lang() { return document.documentElement.lang === 'uk' ? 'uk' : 'en'; }
+  var CTR = {
+    de: { 'Colombia': 'Kolumbien', 'Canary Islands': 'Kanaren', 'Peru': 'Peru', 'Spain': 'Spanien', 'Dominican Republic': 'Dominikanische Republik', 'Mexico': 'Mexiko' },
+    es: { 'Panama': 'Panamá', 'Canary Islands': 'Canarias', 'Peru': 'Perú', 'Spain': 'España', 'Dominican Republic': 'República Dominicana', 'Mexico': 'México' },
+    pl: { 'Ecuador': 'Ekwador', 'Colombia': 'Kolumbia', 'Costa Rica': 'Kostaryka', 'Canary Islands': 'Wyspy Kanaryjskie', 'Guatemala': 'Gwatemala', 'Spain': 'Hiszpania', 'Dominican Republic': 'Dominikana', 'Honduras': 'Honduras', 'Mexico': 'Meksyk' }
+  };
+  function country(c) { var L = lang(), m = L === 'uk' ? CUK : CTR[L]; return m && m[c] ? m[c] : c; }
+  function lang() { return T[document.documentElement.lang] ? document.documentElement.lang : 'en'; }
   function t(k) { return T[lang()][k]; }
   function plural(n, f) {
-    if (lang() !== 'uk') return n + ' ' + (n === 1 ? f[0] : f[1]);
+    if (lang() !== 'uk' && lang() !== 'pl') return n + ' ' + (n === 1 ? f[0] : f[1]);
     var a = n % 10, b = n % 100;
     return n + ' ' + (a === 1 && b !== 11 ? f[0] : a >= 2 && a <= 4 && (b < 12 || b > 14) ? f[1] : f[2]);
   }
