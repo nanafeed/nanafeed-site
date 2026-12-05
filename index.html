@@ -28,6 +28,7 @@
 <script>document.documentElement.className+=" js"</script>
 <script src="logo.js" defer></script>
 <script src="track.js" defer></script>
+<script src="livemap.js" defer></script>
 <style>
   /* Tokens lifted from the app: constants/brand.ts + build 47 screens. Light only, like the app's default. */
   :root{
@@ -301,6 +302,34 @@
   .mq-set{font-weight:500;color:#5F6A82}
   footer a{border-bottom:1px solid #2E3A54;color:var(--ink-2)}
   .deck-shadow{background:rgba(0,0,0,.6)}
+  /* ===== live map ===== */
+  .lm{position:relative;margin-top:28px;border-radius:24px;overflow:hidden;border:1px solid var(--line);background:var(--panel);isolation:isolate}
+  .lm-map{height:min(70vh,600px,118vw);min-height:380px;background:#0D1526}
+  .lm .leaflet-tile-pane{filter:invert(1) hue-rotate(195deg) saturate(.9) brightness(1.2) contrast(.88)}
+  .lm .leaflet-container{font-family:var(--font);background:#0D1526}
+  .lm .leaflet-container .leaflet-control-attribution{background:rgba(13,21,38,.75);color:#7D879C;font-size:10px}
+  .lm .leaflet-container .leaflet-control-attribution a{color:#9AA3B6}
+  .lm .leaflet-container .leaflet-attribution-flag{display:none!important}
+  .lm .leaflet-touch .leaflet-bar,.lm .leaflet-bar{border:1px solid #2E3A54}
+  .lm .leaflet-container .leaflet-bar a{background:#131D32;color:#EEF0F5;border-color:#1A2438}
+  .lm .leaflet-container .leaflet-bar a:hover{background:#1A2438}
+  .lm-near{position:absolute;z-index:1001;top:12px;left:12px;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:0;background:var(--yellow);color:#0D1526;font:600 14px var(--font);cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.35)}
+  .lm-near:disabled{opacity:.6}
+  .lm-hint{position:absolute;z-index:1001;right:12px;top:14px;margin:0;max-width:calc(100% - 170px);padding:8px 14px;border-radius:999px;background:rgba(13,21,38,.88);color:#EEF0F5;font-size:13px;text-align:center;pointer-events:none}
+  .lm-card{position:absolute;z-index:1100;left:12px;right:12px;bottom:28px;max-width:400px;margin-inline:auto;padding:16px 18px 18px;border-radius:18px;background:#131D32;border:1px solid #2E3A54;box-shadow:0 18px 40px rgba(0,0,0,.5);color:#EEF0F5}
+  .lm-card h3{margin:0 28px 2px 0;font-size:18px;font-weight:500}
+  .lm-addr{margin:0;color:#9AA3B6;font-size:13.5px}
+  .lm-score{margin:12px 0 0;display:flex;align-items:baseline;gap:10px}
+  .lm-score b{font-size:30px;font-weight:500;line-height:1}
+  .lm-score span,.lm-empty{color:#9AA3B6;font-size:13.5px}
+  .lm-empty{margin:12px 0 0}
+  .lm-pill-wrap{background:none;border:0}
+  .lm-pill{position:relative;display:flex;align-items:center;justify-content:center;width:48px;height:30px;border-radius:12px;border:2px solid #fff;font:700 15px/1 var(--font);box-shadow:0 4px 12px rgba(0,0,0,.45);cursor:pointer}
+  .lm-pill i{position:absolute;top:-10px;right:-12px;padding:2px 6px;border-radius:999px;background:#0D1526;color:#EEF0F5;font:600 10.5px/1.2 var(--font);border:1px solid #2E3A54}
+  .lm-cta{display:flex;align-items:center;justify-content:center;min-height:46px;margin-top:14px;border-radius:999px;background:var(--yellow);color:#0D1526;font-weight:600;font-size:15px;text-decoration:none}
+  .lm-x{position:absolute;top:8px;right:8px;width:36px;height:36px;border:0;border-radius:50%;background:transparent;color:#9AA3B6;font-size:22px;line-height:1;cursor:pointer}
+  .lm-fine{margin-top:12px}
+  @media (max-width:560px){ .lm{border-radius:20px} }
 </style>
 
 </head>
@@ -410,6 +439,21 @@
       </div>
       </div>
     </div>
+  </section>
+
+  <section id="map">
+    <div class="sec-head">
+      <p class="eyebrow" data-en="Live map" data-uk="Жива мапа">Live map</p>
+      <h2 data-en="Find your store" data-uk="Знайди свій магазин">Find your store</h2>
+      <p data-en="Every number is a banana someone bought, photographed and rated. The colour shows how ripe it was. Zoom in and tap your own store." data-uk="Кожна цифра — банан, який хтось купив, сфотографував і оцінив. Колір показує стиглість. Наблизь і тапни на свій магазин.">Every number is a banana someone bought, photographed and rated. The colour shows how ripe it was. Zoom in and tap your own store.</p>
+    </div>
+    <div class="lm" id="livemap">
+      <div class="lm-map" role="application" aria-label="Map"></div>
+      <button type="button" class="lm-near"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2 4.5 20.3l.7.7L12 18l6.8 3 .7-.7z"/></svg><span data-en="Near me" data-uk="Біля мене">Near me</span></button>
+      <p class="lm-hint" hidden></p>
+      <div class="lm-card" hidden></div>
+    </div>
+    <p class="fine lm-fine" data-en="Your location stays in your browser: we use it only to centre the map and never save it." data-uk="Твоє місце розташування лишається в браузері: воно потрібне лише щоб показати мапу поруч, ми його не зберігаємо.">Your location stays in your browser: we use it only to centre the map and never save it.</p>
   </section>
 
   <section id="data">
