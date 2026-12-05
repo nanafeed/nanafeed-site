@@ -70,8 +70,11 @@
   function closeCard() { elCard.hidden = true; picked = null; if (stores) stores.eachLayer(function (m) { m.setStyle(storeStyle(m.loc)); }); }
 
   /* Rated places: pills with the taste score, merged when they would overlap on screen. */
+  var firstDraw = true;
+  /* first time the map shows, the pills drop in one after another; later redraws are instant */
   function drawPills() {
     pills.clearLayers();
+    var drop = firstDraw; firstDraw = false;
     var z = map.getZoom(), groups = [];
     points.forEach(function (p) {
       var px = map.project([p.lat, p.lng], z), g = null;
@@ -79,10 +82,10 @@
       if (!g) { g = { x: px.x, y: px.y, lat: 0, lng: 0, n: 0, taste: 0, ripeness: 0, items: [] }; groups.push(g); }
       g.lat += p.lat * p.n; g.lng += p.lng * p.n; g.taste += p.taste * p.n; g.ripeness += p.ripeness * p.n; g.n += p.n; g.items.push(p);
     });
-    groups.forEach(function (g) {
+    groups.forEach(function (g, gi) {
       var s = { taste: g.taste / g.n, ripeness: g.ripeness / g.n, n: g.n };
       var icon = L.divIcon({ className: 'lm-pill-wrap', iconSize: [48, 30], iconAnchor: [24, 15],
-        html: '<span class="lm-pill" style="background:' + ripeColor(s.ripeness) + ';color:' + ripeInk(s.ripeness) + '">' + s.taste.toFixed(1) + (g.n > 1 ? '<i>×' + g.n + '</i>' : '') + '</span>' });
+        html: '<span class="lm-pill' + (drop ? ' lm-drop' : '') + '" style="' + (drop ? 'animation-delay:' + (300 + gi * 90) + 'ms;' : '') + 'background:' + ripeColor(s.ripeness) + ';color:' + ripeInk(s.ripeness) + '">' + s.taste.toFixed(1) + (g.n > 1 ? '<i>×' + g.n + '</i>' : '') + '</span>' });
       L.marker([g.lat / g.n, g.lng / g.n], { icon: icon, keyboard: false, zIndexOffset: Math.round(s.taste * 10) })
         .on('click', function (e) {
           L.DomEvent.stopPropagation(e);
