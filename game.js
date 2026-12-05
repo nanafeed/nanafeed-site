@@ -24,7 +24,8 @@
       hit: 'Spot on!', near: 'Close', miss: 'Nope', real: 'Real ripeness',
       next: 'Next banana', finish: 'See my score',
       ranks: ['Have you ever seen a banana?', 'You buy by eye', 'You know the shelf', 'Banana sommelier'],
-      score: 'points out of 10', again: 'Play again', newIn: 'New bananas in', days: ['day', 'days'], today: 'New bananas on Monday',
+      score: 'points out of 10', again: 'Play again', share: 'Share my score', copied: 'Link copied',
+      shareText: function (s, r) { return 'I scored ' + s + '/10 in Guess the ripeness: “' + r + '”. Can you beat me?'; }, cardScore: 'points out of 10', cardGame: 'Guess the ripeness', newIn: 'New bananas in', days: ['day', 'days'], today: 'New bananas on Monday',
       cta: 'Rate your own banana in the app', played: 'Your score this week',
       poll: 'Which banana tastes best to you?', thanks: 'Thanks! Your vote is counted.', votes: ['vote', 'votes'],
       orig: { ec: 'Ecuador', co: 'Colombia', cr: 'Costa Rica', pa: 'Panama', ic: 'Canary Islands', any: 'Any yellow one' },
@@ -36,7 +37,8 @@
       hit: 'Влучно!', near: 'Майже', miss: 'Мимо', real: 'Насправді',
       next: 'Наступний банан', finish: 'Мій результат',
       ranks: ['Ти точно бачив банан?', 'Купуєш на око', 'Знаєш полицю', 'Банановий сомельє'],
-      score: 'балів з 10', again: 'Зіграти ще', newIn: 'Нові банани через', days: ['день', 'дні', 'днів'], today: 'Нові банани в понеділок',
+      score: 'балів з 10', again: 'Зіграти ще', share: 'Поділитись результатом', copied: 'Посилання скопійовано',
+      shareText: function (s, r) { return 'Я набрав ' + s + '/10 у грі «Вгадай стиглість»: «' + r + '». Спробуй обійти!'; }, cardScore: 'балів з 10', cardGame: 'Вгадай стиглість', newIn: 'Нові банани через', days: ['день', 'дні', 'днів'], today: 'Нові банани в понеділок',
       cta: 'Оціни свій банан у застосунку', played: 'Твій результат цього тижня',
       poll: 'А який банан тобі найсмачніший?', thanks: 'Дякую! Голос зараховано.', votes: ['голос', 'голоси', 'голосів'],
       orig: { ec: 'Еквадор', co: 'Колумбія', cr: 'Коста-Ріка', pa: 'Панама', ic: 'Канари', any: 'Будь-який жовтий' },
@@ -165,11 +167,51 @@
         '<p class="g-week">' + (dleft >= 7 ? t('today') : t('newIn') + ' ' + plural(dleft, t('days'))) + '</p>' +
         '<div class="g-acts"><a class="g-btn" href="/get?utm_source=site&utm_medium=game&utm_campaign=guess_ripeness">' + t('cta') + '</a>' +
         '<button type="button" class="g-btn g-ghost g-re">' + t('again') + '</button></div>' +
+        '<button type="button" class="g-share"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>' + t('share') + '</span></button>' +
         poll() +
       '</div>';
     countUp(stage.querySelector('.g-num'), total);
     stage.querySelector('.g-re').onclick = function () { i = 0; total = 0; picks = []; round(); };
+    stage.querySelector('.g-share').onclick = function () { share(this); };
     wirePoll();
+  }
+
+  /* ---------- share the score: picture card + link (share sheet on phones, copy on desktop) ---------- */
+  var SHARE_URL = 'https://nanafeed.io/?utm_source=share&utm_medium=game&utm_campaign=guess_ripeness#game';
+  function card(score, rk) {
+    return new Promise(function (ok) {
+      var c = document.createElement('canvas'); c.width = 1080; c.height = 1350;
+      var g = c.getContext('2d'), F = getComputedStyle(document.body).fontFamily;
+      g.fillStyle = '#0B1220'; g.fillRect(0, 0, 1080, 1350);
+      var grd = g.createRadialGradient(540, 420, 40, 540, 420, 700);
+      grd.addColorStop(0, 'rgba(245,200,0,.20)'); grd.addColorStop(1, 'rgba(245,200,0,0)');
+      g.fillStyle = grd; g.fillRect(0, 0, 1080, 1350);
+      g.textAlign = 'center';
+      g.fillStyle = '#9AA3B6'; g.font = '500 44px ' + F; g.fillText(t('cardGame'), 540, 190);
+      picks.forEach(function (p, k) { g.beginPath(); g.arc(540 + (k - 2) * 70, 270, 20, 0, 7); g.fillStyle = p === 2 ? '#5BB04A' : p ? '#F5C800' : '#FF5FA8'; g.fill(); });
+      g.fillStyle = '#F5C800'; g.font = '300 400px ' + F; g.fillText(String(score), 540, 720);
+      g.fillStyle = '#9AA3B6'; g.font = '500 44px ' + F; g.fillText(t('cardScore'), 540, 800);
+      g.font = '600 64px ' + F; var w = g.measureText(rk).width + 70;
+      g.fillStyle = 'rgba(245,200,0,.16)'; g.beginPath(); if (g.roundRect) g.roundRect(540 - w / 2, 870, w, 104, 26); else g.rect(540 - w / 2, 870, w, 104); g.fill();
+      g.fillStyle = '#EEF0F5'; g.fillText(rk, 540, 944);
+      g.fillStyle = '#EEF0F5'; g.font = '600 56px ' + F; g.fillText('nanafeed.io', 540, 1230);
+      c.toBlob(function (b) { ok(b); }, 'image/png');
+    });
+  }
+  function share(btn) {
+    var rk = t('ranks')[rank(total)], text = t('shareText')(total, rk);
+    hit('game_share');
+    var copy = function () {
+      var done = function () { btn.querySelector('span').textContent = t('copied'); setTimeout(function () { btn.querySelector('span').textContent = t('share'); }, 2200); };
+      if (navigator.clipboard) navigator.clipboard.writeText(text + ' ' + SHARE_URL).then(done, done); else done();
+    };
+    if (!navigator.share) return copy();
+    card(total, rk).then(function (blob) {
+      var file = blob && typeof File === 'function' ? new File([blob], 'nanafeed-' + total + '-10.png', { type: 'image/png' }) : null;
+      var data = { title: 'nanafeed', text: text, url: SHARE_URL };
+      if (file && navigator.canShare && navigator.canShare({ files: [file] })) data = { files: [file], text: text + ' ' + SHARE_URL };
+      return navigator.share(data);
+    }).catch(function () {});
   }
 
   /* ---------- taste poll ---------- */

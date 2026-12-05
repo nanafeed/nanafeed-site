@@ -31,6 +31,8 @@
 <script src="livemap.js" defer></script>
 <script src="game.js" defer></script>
 <script src="fx.js" defer></script>
+<script src="cta.js" defer></script>
+<script src="ripe.js" defer></script>
 <style>
   /* Tokens lifted from the app: constants/brand.ts + build 47 screens. Light only, like the app's default. */
   :root{
@@ -166,7 +168,7 @@
 
   @media (min-width:900px){
     html.js .story{height:calc(var(--n) * 100vh)}
-    html.js .story-pin{position:sticky;top:0;height:100vh;justify-content:center}
+    html.js .story-pin{position:sticky;top:0;height:100vh;justify-content:flex-start;padding-top:clamp(40px,9vh,96px)}
     .story-meta{order:2;justify-content:flex-start;margin:14px 0 22px}
     .story-main{order:3}
     html.js .story-main{display:grid;grid-template-columns:1fr minmax(240px,320px);gap:48px;align-items:center}
@@ -304,6 +306,40 @@
   .mq-set{font-weight:500;color:#5F6A82}
   footer a{border-bottom:1px solid #2E3A54;color:var(--ink-2)}
   .deck-shadow{background:rgba(0,0,0,.6)}
+  /* ===== ripeness meter (ripe.js) ===== */
+  .r{max-width:520px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:14px}
+  .r-pick{gap:10px;min-height:56px;font-size:17px;cursor:pointer}
+  .r-note{margin:0;color:var(--mute);font-size:13px;text-align:center}
+  .r-out:empty{display:none}
+  .r-out{width:100%;display:grid;grid-template-columns:132px 1fr;gap:16px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:14px;animation:gIn .4s ease}
+  .r-out>.r-msg{grid-column:1/-1}
+  .r-ph{position:relative;margin:0;aspect-ratio:3/4;border-radius:16px;overflow:hidden;background:#0D1526}
+  .r-ph img{width:100%;height:100%;object-fit:cover;display:block}
+  .r-scan{position:absolute;left:0;right:0;height:30%;top:-30%;background:linear-gradient(180deg,transparent,rgba(245,200,0,.35),transparent);display:none}
+  .r-out.busy .r-scan{display:block;animation:rScan 1.2s ease-in-out infinite}
+  @keyframes rScan{to{top:100%}}
+  .r-res{display:flex;flex-direction:column;gap:8px;min-width:0}
+  .r-busy,.r-msg{margin:0;color:var(--ink-2);font-size:15px}
+  .r-meter{display:flex;gap:5px}
+  .r-meter i{flex:1;height:10px;border-radius:999px;background:var(--c);opacity:.25;transform-origin:50% 50%}
+  .r-meter i.on{opacity:1;transform:scaleY(1.6);box-shadow:0 0 14px var(--c);animation:gChip .5s cubic-bezier(.2,.9,.3,1.4) both}
+  .r-name{margin:4px 0 0;font-size:26px;font-weight:600;line-height:1.1}
+  .r-tip{margin:0;color:var(--ink);font-size:15px}
+  .r-cta{align-self:flex-start;min-height:44px;font-size:15px;padding:0 18px;margin-top:4px}
+  @media (max-width:420px){.r-out{grid-template-columns:104px 1fr;gap:12px}.r-name{font-size:22px}}
+  /* ===== install buttons (cta.js) ===== */
+  html.os-ios .googleplay,html.os-android .appstore{display:none}
+  html.os-ios .cta,html.os-android .cta{--badge-h:60px}
+  .ib{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:60;display:flex;align-items:center;gap:12px;padding:10px 10px 10px 12px;border-radius:20px;background:rgba(19,29,50,.88);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border:1px solid rgba(255,255,255,.08);box-shadow:0 18px 40px rgba(0,0,0,.5);text-decoration:none;color:var(--ink);transform:translateY(140%);opacity:0;transition:transform .45s cubic-bezier(.2,.9,.3,1.1),opacity .3s;pointer-events:none}
+  .ib.on{transform:none;opacity:1;pointer-events:auto}
+  .ib-ic{flex:none;width:40px;height:40px;border-radius:11px;background:#0D1526;border:1px solid #2A3550;display:grid;place-items:center}
+  .ib-ic img{display:block;width:26px;height:auto}
+  .ib-tx{display:flex;flex-direction:column;line-height:1.2;min-width:0;flex:1}
+  .ib-tx b{font-weight:600;font-size:15px}
+  .ib-tx em{font-style:normal;font-size:12.5px;color:#9AA3B6}
+  .ib-go{flex:none;background:var(--yellow);color:#0D1526;font-weight:700;font-size:15px;padding:12px 18px;border-radius:999px}
+  .ib:active .ib-go{transform:scale(.96)}
+  @media (min-width:900px){.ib{display:none}}
   /* ===== effects (fx.js) ===== */
   .fx-toasts{position:absolute;left:-18px;right:-18px;top:46px;z-index:3;pointer-events:none;display:flex;flex-direction:column;gap:8px}
   .fx-toast{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:16px;background:rgba(19,29,50,.82);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);border:1px solid rgba(255,255,255,.08);box-shadow:0 14px 30px rgba(0,0,0,.45);animation:fxToast .55s cubic-bezier(.2,.9,.3,1.2) both}
@@ -400,6 +436,8 @@
   .g-rank{margin:0;font-size:24px;font-weight:500;color:var(--ink);background:var(--yellow-pale);padding:4px 14px;border-radius:12px;animation:gChip .5s .5s cubic-bezier(.2,.9,.3,1.3) both}
   .g-week{margin:0;color:var(--ink-2);font-weight:400;font-size:14px}
   .g-acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:6px}
+  .g-share{appearance:none;border:0;background:none;color:var(--yellow);font:600 15px var(--font);display:inline-flex;align-items:center;gap:8px;padding:10px 6px;cursor:pointer}
+  .g-share:active{transform:scale(.96)}
   .g-poll{width:100%;margin-top:18px;padding-top:18px;border-top:1px solid var(--line);text-align:left}
   .g-pq{margin:0 0 10px;font-weight:500;font-size:18px;color:var(--ink)}
   .g-opts{display:grid;gap:8px}
@@ -581,19 +619,16 @@
     <div class="g" id="nfgame"><div class="g-stage"></div></div>
   </section>
 
-  <section id="data">
-    <div class="data">
-      <div>
-        <p class="eyebrow" data-en="For retailers and brands" data-uk="Для мереж і брендів">For retailers and brands</p>
-        <h2 data-en="The shelf, seen by the people who buy from it" data-uk="Полиця очима тих, хто з неї купує">The shelf, seen by the people who buy from it</h2>
-        <p data-en="Every post is a photo-verified data point: brand, price per kilo, ripeness on the shelf, taste after purchase, store and date. Aggregated by chain and city it becomes something no audit gives you: how your bananas actually taste to customers, and how they compare to the shop across the street. We are collecting now and will share the first reports with partner chains after launch."
-           data-uk="Кожен пост — це верифікована фотографією точка даних: бренд, ціна за кіло, стиглість на полиці, смак після покупки, магазин і дата. Зведені за мережами й містами, ці дані стають тим, чого не дає жоден аудит: як твої банани насправді смакують покупцям і як вони виглядають поруч із магазином через дорогу. Ми збираємо зараз і поділимося першими звітами з мережами-партнерами після запуску.">Every post is a photo-verified data point: brand, price per kilo, ripeness on the shelf, taste after purchase, store and date. Aggregated by chain and city it becomes something no audit gives you: how your bananas actually taste to customers, and how they compare to the shop across the street. We are collecting now and will share the first reports with partner chains after launch.</p>
-        <a class="mail" href="mailto:maksym@bananiv.com"><span data-en="Talk to us" data-uk="Напишіть нам">Talk to us</span> · maksym@bananiv.com</a>
-      </div>
-      <div class="nums">
-        <div class="n"><b>7</b><span data-en="countries of purchase" data-uk="країн, де купував">countries of purchase</span></div>
-        <div class="n"><b data-en="61,307" data-uk="61&nbsp;307">61,307</b><span data-en="stores on the map" data-uk="магазинів на мапі">stores on the map</span></div>
-      </div>
+  <section id="ripe">
+    <div class="sec-head">
+      <p class="eyebrow" data-en="Ripeness meter" data-uk="Стигломір">Ripeness meter</p>
+      <h2 data-en="When to eat your banana?" data-uk="Коли їсти твій банан?">When to eat your banana?</h2>
+      <p data-en="Snap your banana. The same AI as in the app reads the peel and tells you: wait, eat today, or bake bread." data-uk="Сфотографуй свій банан. Той самий ШІ, що й у застосунку, прочитає шкірку і скаже: чекати, їсти сьогодні чи пекти хліб.">Snap your banana. The same AI as in the app reads the peel and tells you: wait, eat today, or bake bread.</p>
+    </div>
+    <div class="r" id="ripe-box">
+      <div class="r-out"></div>
+      <label class="g-btn r-pick"><input type="file" accept="image/*" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z M12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Check my banana</span></label>
+      <p class="r-note"></p>
     </div>
   </section>
 
@@ -614,6 +649,22 @@
       <div class="qr-card">
         <svg class="qr" viewBox="0 0 33 33" shape-rendering="crispEdges" role="img" aria-label="QR code for nanafeed.io/get"><rect width="33" height="33" fill="#fff"/><path d="M4 4h7v1h-7zM13 4h1v1h-1zM17 4h1v1h-1zM20 4h1v1h-1zM22 4h7v1h-7zM4 5h1v1h-1zM10 5h1v1h-1zM13 5h3v1h-3zM19 5h1v1h-1zM22 5h1v1h-1zM28 5h1v1h-1zM4 6h1v1h-1zM6 6h3v1h-3zM10 6h1v1h-1zM12 6h2v1h-2zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM24 6h3v1h-3zM28 6h1v1h-1zM4 7h1v1h-1zM6 7h3v1h-3zM10 7h1v1h-1zM12 7h7v1h-7zM22 7h1v1h-1zM24 7h3v1h-3zM28 7h1v1h-1zM4 8h1v1h-1zM6 8h3v1h-3zM10 8h1v1h-1zM12 8h6v1h-6zM22 8h1v1h-1zM24 8h3v1h-3zM28 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM12 9h1v1h-1zM17 9h3v1h-3zM22 9h1v1h-1zM28 9h1v1h-1zM4 10h7v1h-7zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h7v1h-7zM12 11h5v1h-5zM18 11h3v1h-3zM4 12h1v1h-1zM6 12h5v1h-5zM16 12h2v1h-2zM19 12h1v1h-1zM22 12h5v1h-5zM6 13h4v1h-4zM11 13h2v1h-2zM14 13h1v1h-1zM17 13h1v1h-1zM20 13h1v1h-1zM23 13h1v1h-1zM27 13h1v1h-1zM8 14h3v1h-3zM12 14h1v1h-1zM16 14h5v1h-5zM22 14h1v1h-1zM24 14h2v1h-2zM27 14h2v1h-2zM4 15h2v1h-2zM7 15h2v1h-2zM11 15h3v1h-3zM18 15h7v1h-7zM28 15h1v1h-1zM4 16h2v1h-2zM9 16h2v1h-2zM13 16h7v1h-7zM21 16h2v1h-2zM24 16h1v1h-1zM26 16h3v1h-3zM4 17h1v1h-1zM6 17h1v1h-1zM9 17h1v1h-1zM11 17h2v1h-2zM20 17h1v1h-1zM23 17h1v1h-1zM25 17h1v1h-1zM27 17h1v1h-1zM4 18h1v1h-1zM10 18h1v1h-1zM12 18h10v1h-10zM23 18h3v1h-3zM27 18h2v1h-2zM4 19h1v1h-1zM7 19h1v1h-1zM13 19h3v1h-3zM18 19h3v1h-3zM23 19h2v1h-2zM28 19h1v1h-1zM4 20h1v1h-1zM6 20h1v1h-1zM8 20h3v1h-3zM13 20h3v1h-3zM17 20h8v1h-8zM26 20h1v1h-1zM12 21h3v1h-3zM16 21h1v1h-1zM19 21h2v1h-2zM24 21h2v1h-2zM4 22h7v1h-7zM13 22h1v1h-1zM18 22h1v1h-1zM20 22h1v1h-1zM22 22h1v1h-1zM24 22h1v1h-1zM26 22h3v1h-3zM4 23h1v1h-1zM10 23h1v1h-1zM12 23h2v1h-2zM16 23h1v1h-1zM18 23h1v1h-1zM20 23h1v1h-1zM24 23h2v1h-2zM27 23h1v1h-1zM4 24h1v1h-1zM6 24h3v1h-3zM10 24h1v1h-1zM12 24h1v1h-1zM14 24h1v1h-1zM16 24h9v1h-9zM26 24h3v1h-3zM4 25h1v1h-1zM6 25h3v1h-3zM10 25h1v1h-1zM12 25h1v1h-1zM14 25h1v1h-1zM18 25h5v1h-5zM24 25h5v1h-5zM4 26h1v1h-1zM6 26h3v1h-3zM10 26h1v1h-1zM12 26h2v1h-2zM15 26h2v1h-2zM18 26h1v1h-1zM25 26h2v1h-2zM28 26h1v1h-1zM4 27h1v1h-1zM10 27h1v1h-1zM13 27h3v1h-3zM19 27h2v1h-2zM22 27h4v1h-4zM28 27h1v1h-1zM4 28h7v1h-7zM12 28h1v1h-1zM15 28h2v1h-2zM21 28h8v1h-8z" fill="#0F1A4D"/></svg>
         <p class="qr-cap" data-en="Point your phone camera here" data-uk="Наведи камеру телефона">Point your phone camera here</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="data">
+    <div class="data">
+      <div>
+        <p class="eyebrow" data-en="For retailers and brands" data-uk="Для мереж і брендів">For retailers and brands</p>
+        <h2 data-en="The shelf, seen by the people who buy from it" data-uk="Полиця очима тих, хто з неї купує">The shelf, seen by the people who buy from it</h2>
+        <p data-en="Every post is a photo-verified data point: brand, price per kilo, ripeness on the shelf, taste after purchase, store and date. Aggregated by chain and city it becomes something no audit gives you: how your bananas actually taste to customers, and how they compare to the shop across the street. We are collecting now and will share the first reports with partner chains after launch."
+           data-uk="Кожен пост — це верифікована фотографією точка даних: бренд, ціна за кіло, стиглість на полиці, смак після покупки, магазин і дата. Зведені за мережами й містами, ці дані стають тим, чого не дає жоден аудит: як твої банани насправді смакують покупцям і як вони виглядають поруч із магазином через дорогу. Ми збираємо зараз і поділимося першими звітами з мережами-партнерами після запуску.">Every post is a photo-verified data point: brand, price per kilo, ripeness on the shelf, taste after purchase, store and date. Aggregated by chain and city it becomes something no audit gives you: how your bananas actually taste to customers, and how they compare to the shop across the street. We are collecting now and will share the first reports with partner chains after launch.</p>
+        <a class="mail" href="mailto:maksym@bananiv.com"><span data-en="Talk to us" data-uk="Напишіть нам">Talk to us</span> · maksym@bananiv.com</a>
+      </div>
+      <div class="nums">
+        <div class="n"><b>7</b><span data-en="countries of purchase" data-uk="країн, де купував">countries of purchase</span></div>
+        <div class="n"><b data-en="61,307" data-uk="61&nbsp;307">61,307</b><span data-en="stores on the map" data-uk="магазинів на мапі">stores on the map</span></div>
       </div>
     </div>
   </section>

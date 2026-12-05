@@ -81,7 +81,7 @@
   onScroll();
 
   /* ---------- 3. stickers slap onto headings ---------- */
-  var STICK = { map: { en: 'LIVE', uk: 'НАЖИВО' }, game: { en: 'NEW', uk: 'НОВЕ' }, get: { en: 'FREE', uk: 'БЕЗКОШТОВНО' } };
+  var STICK = { map: { en: 'LIVE', uk: 'НАЖИВО' }, game: { en: 'NEW', uk: 'НОВЕ' }, ripe: { en: 'AI', uk: 'ШІ' }, get: { en: 'FREE', uk: 'БЕЗКОШТОВНО' } };
   /* ---------- 5. headings rise word by word ---------- */
   function split(h) {
     var text = h.textContent; h.textContent = '';
