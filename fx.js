@@ -50,7 +50,7 @@
   var rider = document.createElement('div');
   rider.className = 'fx-rider';
   rider.setAttribute('aria-hidden', 'true');
-  rider.innerHTML = '<svg viewBox="0 0 64 40" width="34" height="22"><path class="fx-peel" d="M3 9C10 31 45 37 60 13c2-3-1-6-3-3C44 24 20 23 9 6 7 2 2 4 3 9z"/><path d="M58 11l4-5" stroke="#4A3218" stroke-width="3.2" stroke-linecap="round"/><path d="M3.5 8.5l-1.5-1" stroke="#4A3218" stroke-width="2.6" stroke-linecap="round"/><path class="fx-spots" d="M20 22h.1M31 26h.1M42 25h.1M26 18h.1M37 21h.1" stroke="#4A3218" stroke-width="3" stroke-linecap="round"/></svg>';
+  rider.innerHTML = '<svg viewBox="0 0 64 40" width="48" height="30"><path class="fx-peel" d="M3 9C10 31 45 37 60 13c2-3-1-6-3-3C44 24 20 23 9 6 7 2 2 4 3 9z"/><path d="M58 11l4-5" stroke="#4A3218" stroke-width="3.2" stroke-linecap="round"/><path d="M3.5 8.5l-1.5-1" stroke="#4A3218" stroke-width="2.6" stroke-linecap="round"/><path class="fx-spots" d="M20 22h.1M31 26h.1M42 25h.1M26 18h.1M37 21h.1" stroke="#4A3218" stroke-width="3" stroke-linecap="round"/></svg>';
   document.body.appendChild(rider);
   var peel = rider.querySelector('.fx-peel'), spots = rider.querySelector('.fx-spots');
   var STOPS = [[0, [123, 164, 40]], [.45, [242, 194, 0]], [.75, [240, 134, 44]], [1, [139, 90, 43]]];
@@ -70,7 +70,7 @@
       var k = max > 0 ? Math.min(1, Math.max(0, se.scrollTop / max)) : 0;
       if (Math.abs(k - lastK) < .001) return;
       lastK = k;
-      rider.style.transform = 'translateX(' + (k * (innerWidth - 40)).toFixed(1) + 'px) rotate(' + (Math.sin(k * 40) * 8).toFixed(1) + 'deg)';
+      rider.style.transform = 'translateX(' + (k * (innerWidth - 54)).toFixed(1) + 'px) rotate(' + (Math.sin(k * 40) * 8).toFixed(1) + 'deg)';
       peel.style.fill = mix(k);
       spots.style.opacity = k > .6 ? Math.min(1, (k - .6) * 3) : 0;
       rider.classList.toggle('on', k > .01);
