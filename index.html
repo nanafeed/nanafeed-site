@@ -29,6 +29,7 @@
 <script src="logo.js" defer></script>
 <script src="track.js" defer></script>
 <script src="livemap.js" defer></script>
+<script src="game.js" defer></script>
 <style>
   /* Tokens lifted from the app: constants/brand.ts + build 47 screens. Light only, like the app's default. */
   :root{
@@ -302,6 +303,89 @@
   .mq-set{font-weight:500;color:#5F6A82}
   footer a{border-bottom:1px solid #2E3A54;color:var(--ink-2)}
   .deck-shadow{background:rgba(0,0,0,.6)}
+  /* ===== guess the ripeness ===== */
+  .g{max-width:520px;margin:0 auto;background:var(--paper);border:1px solid var(--line);border-radius:28px;padding:20px;box-shadow:0 30px 70px rgba(0,0,0,.4);position:relative;overflow:hidden}
+  .g-stage{min-height:420px;display:flex;flex-direction:column;gap:14px;animation:gIn .45s cubic-bezier(.2,.8,.2,1)}
+  @keyframes gIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  .g-btn{appearance:none;border:0;border-radius:999px;min-height:52px;padding:0 26px;background:var(--yellow);color:#0D1526;font:600 16px var(--font);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;transition:transform .15s ease,box-shadow .2s ease;box-shadow:0 10px 24px rgba(245,200,0,.18)}
+  .g-btn:active{transform:scale(.96)}
+  .g-btn:focus-visible{outline:2px solid var(--navy);outline-offset:3px}
+  .g-ghost{background:transparent;color:var(--ink);border:1px solid #2E3A54;box-shadow:none}
+  .g-intro{display:flex;flex-direction:column;align-items:center;gap:18px;padding:10px 0 6px}
+  .g-fan{position:relative;width:250px;height:290px}
+  .g-fan span{position:absolute;left:50%;top:8px;width:170px;height:226px;margin-left:-85px;border-radius:20px;overflow:hidden;border:4px solid #1A2438;box-shadow:0 18px 40px rgba(0,0,0,.5);transform:rotate(calc((var(--k) - 1) * 9deg)) translateX(calc((var(--k) - 1) * 46px));animation:gFan .7s cubic-bezier(.2,.9,.3,1.2) both;animation-delay:calc(var(--k) * 90ms);background:var(--panel)}
+  .g-fan span:nth-child(2){z-index:2}
+  .g-fan img{width:100%;height:100%;object-fit:cover;display:block}
+  @keyframes gFan{from{opacity:0;transform:translateY(40px) rotate(0)}}
+  .g-prev{margin:0;color:var(--ink-2);font-weight:500}
+  .g-sub{margin:-6px 0 0;color:var(--ink-2);font-size:15px;letter-spacing:.02em}
+  .g-top{display:flex;justify-content:space-between;align-items:baseline;font-weight:500;color:var(--mute);font-size:14px}
+  .g-top b{color:var(--ink);font-size:18px;font-weight:600}
+  .g-pts b{display:inline-block;transition:transform .3s}
+  .g-bar{height:6px;border-radius:999px;background:#1A2438;overflow:hidden}
+  .g-bar i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#5BB04A,#F5C800,#F0862C);transition:width .6s cubic-bezier(.2,.8,.2,1)}
+  .g-photo{position:relative;margin:0;aspect-ratio:4/4.4;border-radius:22px;overflow:hidden;background:#0D1526}
+  .g-photo img{width:100%;height:100%;object-fit:cover;display:block;animation:gZoom .6s cubic-bezier(.2,.8,.2,1)}
+  @keyframes gZoom{from{transform:scale(1.12);opacity:0}}
+  .g-tag{position:absolute;left:12px;top:12px;background:rgba(13,21,38,.72);color:#EEF0F5;font-weight:600;font-size:12px;padding:5px 10px;border-radius:999px;backdrop-filter:blur(6px)}
+  .g-tag:empty{display:none}
+  .g-pop{position:absolute;left:50%;top:50%;font-weight:900;font-size:76px;line-height:1;color:#fff;text-shadow:0 6px 24px rgba(0,0,0,.35);transform:translate(-50%,-50%);animation:gPop .9s cubic-bezier(.2,.9,.3,1.3) both;pointer-events:none}
+  .g-pop.miss{color:#fff;opacity:.9}
+  @keyframes gPop{0%{transform:translate(-50%,-30%) scale(.3);opacity:0}40%{transform:translate(-50%,-50%) scale(1.15);opacity:1}100%{transform:translate(-50%,-70%) scale(1);opacity:0}}
+  .shake-yes{animation:gYes .5s ease}
+  .shake-no{animation:gNo .45s ease}
+  @keyframes gYes{40%{transform:scale(1.03) rotate(-1deg)}}
+  @keyframes gNo{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+  .g-spark{position:absolute;left:50%;top:50%;width:12px;height:12px;border-radius:50%;pointer-events:none;animation:gSpark .85s cubic-bezier(.1,.7,.3,1) forwards}
+  @keyframes gSpark{from{transform:translate(-50%,-50%) scale(1)}to{transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) scale(.2);opacity:0}}
+  .g-q{margin:2px 0 0;font-weight:500;font-size:20px;color:var(--ink);text-align:center}
+  .g-scale{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+  .g-chip{appearance:none;border:0;background:none;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;font:500 11.5px var(--font);color:var(--ink-2);animation:gChip .5s cubic-bezier(.2,.9,.3,1.3) both;animation-delay:var(--d);transition:opacity .3s,transform .3s}
+  @keyframes gChip{from{opacity:0;transform:translateY(16px) scale(.8)}}
+  .g-chip i{display:block;width:100%;max-width:62px;aspect-ratio:1;border-radius:18px;background:var(--c);box-shadow:inset 0 -6px 0 rgba(0,0,0,.12),0 6px 14px rgba(0,0,0,.35);transition:transform .2s ease,box-shadow .2s}
+  .g-chip:hover i{transform:translateY(-3px)}
+  .g-chip:active i{transform:scale(.92)}
+  .g-chip span{line-height:1.15;text-align:center;min-height:2.3em}
+  .g-chip:focus-visible i{outline:3px solid var(--yellow);outline-offset:2px}
+  .g-chip:disabled{cursor:default}
+  .g-chip.is-dim{opacity:.28}
+  .g-chip.is-real i{transform:scale(1.12);box-shadow:0 0 0 4px #131D32,0 0 0 7px var(--c),0 10px 22px rgba(0,0,0,.4)}
+  .g-chip.is-real span{color:var(--ink);font-weight:700}
+  .g-chip.is-pick i{box-shadow:0 0 0 4px #131D32,0 0 0 6px var(--mute)}
+  .g-chip.is-pick i::after{content:"✕";display:grid;place-items:center;height:100%;color:var(--ink);font-size:20px;font-style:normal}
+  .g-after{display:flex;flex-direction:column;gap:12px;align-items:stretch;min-height:0}
+  .g-verdict{margin:0;text-align:center;font-weight:600;font-size:22px;color:var(--ink);animation:gIn .4s ease}
+  .g-verdict.hit{color:#5BB04A}.g-verdict.near{color:var(--yellow)}.g-verdict.miss{color:#FF5FA8}
+  .g-verdict span{display:block;font-size:14px;font-weight:400;color:var(--ink-2);margin-top:2px}
+  .g-next{animation:gIn .4s .1s ease both}
+  .g-end{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;padding-top:6px}
+  .g-dots{display:flex;gap:8px}
+  .g-dots span{width:14px;height:14px;border-radius:50%;background:var(--line);animation:gChip .4s cubic-bezier(.2,.9,.3,1.4) both;animation-delay:var(--d)}
+  .g-dots .p2{background:#5BB04A}.g-dots .p1{background:var(--yellow)}.g-dots .p0{background:#FF5FA8}
+  .g-big{margin:4px 0 0;display:flex;flex-direction:column;align-items:center}
+  .g-big b{font-size:104px;line-height:1;font-weight:300;color:var(--yellow);font-variant-numeric:tabular-nums}
+  .g-big span{color:var(--mute);font-weight:500;font-size:14px}
+  .g-rank{margin:0;font-size:24px;font-weight:500;color:var(--ink);background:var(--yellow-pale);padding:4px 14px;border-radius:12px;animation:gChip .5s .5s cubic-bezier(.2,.9,.3,1.3) both}
+  .g-week{margin:0;color:var(--ink-2);font-weight:400;font-size:14px}
+  .g-acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:6px}
+  .g-poll{width:100%;margin-top:18px;padding-top:18px;border-top:1px solid var(--line);text-align:left}
+  .g-pq{margin:0 0 10px;font-weight:500;font-size:18px;color:var(--ink)}
+  .g-opts{display:grid;gap:8px}
+  .g-opt{appearance:none;position:relative;overflow:hidden;display:flex;justify-content:space-between;align-items:center;min-height:48px;padding:0 16px;border:1px solid #24304C;border-radius:14px;background:#0F182B;font:500 15px var(--font);color:var(--ink);cursor:pointer;text-align:left;transition:border-color .2s,transform .15s}
+  .g-opt:active{transform:scale(.98)}
+  .g-opt i{position:absolute;inset:0 auto 0 0;width:0;background:var(--yellow-pale);transition:width .9s cubic-bezier(.2,.8,.2,1);z-index:0}
+  .g-opt span,.g-opt em{position:relative;z-index:1;font-style:normal}
+  .g-opt em{color:var(--ink-2);font-weight:600;font-size:14px}
+  .g-opt.mine{border-color:var(--yellow)}
+  .g-opt:disabled{cursor:default}
+  .g-pt{margin:10px 0 0;color:var(--ink-2);font-weight:400;font-size:14px}
+  .g-load{display:flex;gap:8px;justify-content:center;align-items:center;flex:1}
+  .g-load span{width:12px;height:12px;border-radius:50%;background:var(--yellow);animation:gDot 1s infinite ease-in-out}
+  .g-load span:nth-child(2){animation-delay:.15s}.g-load span:nth-child(3){animation-delay:.3s}
+  @keyframes gDot{50%{transform:translateY(-10px)}}
+  .g-err{color:var(--ink-2);text-align:center;margin:auto}
+  @media (max-width:520px){.g{padding:14px;border-radius:24px}.g-chip{font-size:10.5px}.g-big b{font-size:84px}}
+  @media (prefers-reduced-motion: reduce){.g *,.g-stage{animation:none!important;transition:none!important}}
   /* ===== live map ===== */
   .lm{position:relative;margin-top:28px;border-radius:24px;overflow:hidden;border:1px solid var(--line);background:var(--panel);isolation:isolate}
   .lm-map{height:min(70vh,600px,118vw);min-height:380px;background:#0D1526}
@@ -444,7 +528,7 @@
   <section id="map">
     <div class="sec-head">
       <p class="eyebrow" data-en="Live map" data-uk="Жива мапа">Live map</p>
-      <h2 data-en="Find your store" data-uk="Знайди свій магазин">Find your store</h2>
+      <h2 data-en="Find a banana near you" data-uk="Знайди банан біля себе">Find a banana near you</h2>
       <p data-en="Every number is a banana someone bought, photographed and rated. The colour shows how ripe it was. Zoom in and tap your own store." data-uk="Кожна цифра — банан, який хтось купив, сфотографував і оцінив. Колір показує стиглість. Наблизь і тапни на свій магазин.">Every number is a banana someone bought, photographed and rated. The colour shows how ripe it was. Zoom in and tap your own store.</p>
     </div>
     <div class="lm" id="livemap">
@@ -454,6 +538,15 @@
       <div class="lm-card" hidden></div>
     </div>
     <p class="fine lm-fine" data-en="Your location stays in your browser: we use it only to centre the map and never save it." data-uk="Твоє місце розташування лишається в браузері: воно потрібне лише щоб показати мапу поруч, ми його не зберігаємо.">Your location stays in your browser: we use it only to centre the map and never save it.</p>
+  </section>
+
+  <section id="game">
+    <div class="sec-head">
+      <p class="eyebrow" data-en="Game of the week" data-uk="Гра тижня">Game of the week</p>
+      <h2 data-en="Guess the ripeness" data-uk="Вгадай стиглість">Guess the ripeness</h2>
+      <p data-en="Five real bananas from nanafeed. Tap how ripe you think each one is. New bananas every Monday." data-uk="П’ять справжніх бананів з nanafeed. Тапни, наскільки кожен стиглий. Нові банани щопонеділка.">Five real bananas from nanafeed. Tap how ripe you think each one is. New bananas every Monday.</p>
+    </div>
+    <div class="g" id="nfgame"><div class="g-stage"></div></div>
   </section>
 
   <section id="data">
